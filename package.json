@@ -1,5 +1,5 @@
 {
-  "name": "@mohammadhojjat/image-optimizer",
+  "name": "@mhm-2024/image-optimizer",
   "version": "0.1.0",
   "description": "Smallest WebP that still looks the same: SSIM-guided quality search and multi-width variants on top of sharp.",
   "license": "MIT",

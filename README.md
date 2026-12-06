@@ -1,15 +1,15 @@
-# @mohammadhojjat/image-optimizer
+# @mhm-2024/image-optimizer
 
 The smallest WebP that still looks the same as the input, at every width you need.
 For each width it tries WebP qualities from high to low and keeps the lowest one whose
 SSIM (a standard "how alike do two images look" score, 1 = identical) stays above a threshold.
 
 ```sh
-npm i @mohammadhojjat/image-optimizer sharp
+npm i @mhm-2024/image-optimizer sharp
 ```
 
 ```ts
-import { optimize, variants } from '@mohammadhojjat/image-optimizer';
+import { optimize, variants } from '@mhm-2024/image-optimizer';
 
 // one image, capped at 2048 px wide
 const { buffer, width, height, quality, ssim } = await optimize(input, { width: 2048 });
