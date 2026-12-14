@@ -3,9 +3,12 @@ on: [push, pull_request]
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: ['18.17.0', '20.3.0', 22, 24]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 22 }
+        with: { node-version: '${{ matrix.node }}' }
       - run: npm ci
-      - run: npm run build && npm test
+      - run: npm test && npm run test:pack
