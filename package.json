@@ -8,6 +8,7 @@
   "keywords": ["sharp", "webp", "image", "compression", "ssim", "thumbnail", "resize", "image-optimization", "responsive-images", "perceptual-quality", "nodejs", "typescript"],
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "bin": { "image-optimizer": "dist/cli.js" },
   "files": ["dist"],
   "engines": { "node": "^18.17.0 || ^20.3.0 || >=21.0.0" },
   "scripts": {

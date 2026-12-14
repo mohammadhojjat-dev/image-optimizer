@@ -4,12 +4,33 @@ SSIM-guided WebP image optimization for Node.js and TypeScript, built on Sharp.
 Convert a Buffer to WebP or generate responsive widths. Each result reports the
 measured similarity and whether it met your target.
 
-**v0.2.0 release candidate; npm latest remains 0.1.0 until published.** The registry's 0.1.0
-doesn't have these new fields, checks or failure policies. To try this checkout,
-run `npm run build && npm pack` with the project dependencies available. In a
-separate Node app, install the local tarball and Sharp as a peer, for example
-`npm install ./mhm-2024-image-optimizer-0.2.0.tgz sharp@0.33.5` after copying the
-tarball there. The package is CommonJS with TypeScript declarations.
+**The v0.3 CLI is unreleased on this branch and is absent from v0.2.0.**
+The package is CommonJS with TypeScript declarations.
+
+From this checkout with project dependencies installed, pack into a fresh
+temporary directory and install the tarball with its Sharp peer in a separate app.
+
+```sh
+pack_dir=$(mktemp -d) &&
+npm run build && npm pack --pack-destination "$pack_dir" &&
+mkdir "$pack_dir/consumer" && cd "$pack_dir/consumer" &&
+npm init -y && npm install ../*.tgz sharp@0.33.5
+```
+
+## CLI (unreleased v0.3 test branch)
+
+After installing the local tarball, invoke the local binary:
+
+```sh
+./node_modules/.bin/image-optimizer input.jpg --output output.webp --width 800 --min-ssim 0.98 --on-threshold-failure best-effort --json
+```
+
+- **Arguments**: one existing regular input file (up to 16 MiB) and one `--output <path.webp>` destination. Optional `--width` (`1..16383`), `--min-ssim` (`0..1`), `--on-threshold-failure` (`best-effort | lossless | throw`), `--json` (default), `--help`. Duplicate or unknown options are rejected.
+- **JSON & exit contract**:
+  - Exit `0`: single-line JSON on `stdout` (`schemaVersion: 1`, `ok: true`, `output`, and optimizer metadata without `buffer`), including honest `best-effort` threshold misses (`thresholdMet: false`). `--help` prints human usage text; `--json --help` prints `{ schemaVersion: 1, ok: true, help }`.
+  - Exit `1`: runtime, input, limit, filesystem, or strict threshold failure; single-line JSON on `stderr` (`schemaVersion: 1`, `ok: false`, `error: { code, message }`) and empty `stdout`.
+  - Exit `2`: CLI syntax or argument error; single-line JSON on `stderr` and empty `stdout`.
+- **Filesystem safety**: opens input non-blocking and rejects non-regular files (such as FIFOs) and inputs over 16 MiB. Refuses existing destinations, symlinks, and identical input/output paths. Resolves the output parent directory physically once (`realpath`), writes to a same-directory unique temporary directory, and publishes via exclusive `fs.link`; fails safely without overwrite-capable `rename` fallback where hard-links are unsupported.
 
 ## Use
 
