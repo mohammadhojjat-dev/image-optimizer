@@ -1,6 +1,6 @@
 {
   "name": "@mhm-2024/image-optimizer",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "SSIM-guided WebP image optimization for Node.js and TypeScript with Sharp, measured quality thresholds and responsive image variants.",
   "license": "MIT",
   "author": "Mohammad Hojjat",

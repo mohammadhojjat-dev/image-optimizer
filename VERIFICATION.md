@@ -151,6 +151,24 @@ checks expanded the tarball into a disposable app with copies of the existing
 dependencies, then ran the README examples and exercised both APIs.
 Registry installation remains unverified for this change.
 
+## December 22 reproducibility check
+
+The documentation patch uses the v0.2.0 runtime. Running `npm run benchmark`
+again with the small-fixture setup above reproduced all nine output sizes and
+SSIM scores to six decimals. The following wall times are median / maximum in
+milliseconds over five runs after one warmup. Five samples give a noisy tail.
+
+| Input | Sharp Q80 | Early stop | Full grid |
+|---|---:|---:|---:|
+| Gradient | 69.0 / 72.4 | 303.4 / 332.8 | 598.5 / 687.1 |
+| Texture | 37.8 / 39.2 | 106.4 / 124.0 | 486.7 / 540.4 |
+| Alpha | 46.5 / 47.3 | 119.0 / 125.4 | 459.3 / 580.6 |
+
+At 0.98 the grid passed one of three fixtures and Q80 passed zero.
+Peak process RSS was 338,028 KiB. These inputs are synthetic.
+The public v0.2.0 package also passed a fresh npm install with Sharp 0.33.5,
+800×400 WebP output, two responsive variants and typed error handling.
+
 ## Blinded discovery protocol
 
 The objective is to measure relevant top-ten inclusion and successful use.
