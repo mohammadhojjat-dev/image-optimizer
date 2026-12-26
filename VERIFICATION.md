@@ -195,6 +195,30 @@ rates are unmeasured. Local examples passing is separate evidence.
    and failures per selection. Report raw counts. Do not infer ranking from
    a prompted choice or this small sample.
 
+## Expanded benchmark and fresh-process probe protocol
+
+Run the expanded benchmark with:
+
+```sh
+npm run benchmark -- --smoke
+npm run benchmark -- --expanded
+```
+
+- `--smoke` runs 1 warmup + 1 timed sample per case (reports single `CPU ms` and `wall ms`, without `p95`).
+- `--expanded` runs 1 warmup + 20 timed samples per case (median averages the two middle sorted values; `p95` uses nearest-rank).
+- Existing `npm run benchmark` (3 fixtures, 5 samples) and `npm run benchmark -- flat` / `npm run benchmark -- texture` resource probes are retained.
+
+### Fixtures and opt-in local assets
+
+- Deterministic fixtures: `gradient` (`480×320`), `texture` (`480×320`), `alpha` (`480×320`), and `thin` (`5×100`, exercising `windowSize = 5`).
+- Opt-in local static photographic and screenshot fixtures are never fetched or bundled. To include local rights-cleared regular files (`<= 16 MiB` / `16,777,216` bytes), set `BENCHMARK_PHOTO=/path/to/photo` and/or `BENCHMARK_SCREENSHOT=/path/to/screenshot`. Reference decoding is bounded by `limitInputPixels: 4,194,304`, and scoring checks equal dimensions and finite SSIM. The runner prints each fixture's dimensions, measurement dimensions, byte length, and `sha256`; record the license/source and `sha256` alongside any reported run.
+
+### Methods, scoring, and resource probes
+
+- Compares Sharp Q80 (`fixed80`, 1 encode), `earlyStop` (emulating the legacy early-stop search policy on `90, 85, 80, 75, 70` using the common bounded `512`-pixel scoring path on larger inputs rather than the exact v0.1 release), `grid` (`optimize` default `'best-effort'`, 5 encodes), and `losslessFallback` (`optimize` with `onThresholdFailure: 'lossless'`, 5 or 6 encodes) across `minSsim` targets `0.95`, `0.98`, and `0.995` as applicable.
+- Uses the same `srgb` conversion, `512`-pixel Lanczos3 measurement cap, and `ssim.js` options (`downsample: false`, `windowSize: Math.min(11, measurementWidth, measurementHeight)`) as `src/index.ts`, reporting input/output bytes, measurement dimensions, SSIM, actual misses, encode counts, and either single `CPU ms` / `wall ms` (`--smoke`) or median CPU ms and median/p95 wall ms (`--expanded`).
+- Resource probes: run `npm run benchmark -- flat` and `npm run benchmark -- texture` in separate fresh Node processes for 3 runs each.
+
 ## Scope of evidence
 
 Linux x64 only. The declared Node minimum and other Sharp versions, macOS,
