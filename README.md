@@ -1,29 +1,60 @@
 # image-optimizer-ssim
 
-SSIM-guided WebP image optimization and compression for Node.js, TypeScript,
-and the command line (`image-optimizer-ssim`), built on Sharp. Convert a Buffer
-or local image file to WebP, or generate responsive WebP widths. Each result
-reports the measured similarity and whether it met your target.
+SSIM-guided WebP compression for Node.js, TypeScript, and the JSON CLI
+(`image-optimizer-ssim`), built on Sharp. Convert static image Buffers or files
+(JPEG, PNG, WebP, GIF, TIFF, HEIF, AVIF) to WebP, or generate responsive WebP
+widths, with measured SSIM quality targets.
+
+[Website](https://image-optimizer.mohammadhojjat.com/) ·
+[npm](https://www.npmjs.com/package/image-optimizer-ssim) ·
+[Agent Skill](https://github.com/mohammadhojjat-dev/image-optimizer/blob/main/skills/ssim-webp/SKILL.md) ·
+[Benchmarks](https://github.com/mohammadhojjat-dev/image-optimizer/blob/main/VERIFICATION.md#bounded-measurement-resource-check)
 
 ## Install
 
-After publication, install [`image-optimizer-ssim`](https://www.npmjs.com/package/image-optimizer-ssim)
-from npm with its Sharp peer. The package uses CommonJS, includes TypeScript
-declarations, and provides the `image-optimizer-ssim` CLI binary.
-
 ```sh
-npm install image-optimizer-ssim@^0.3.0 sharp@0.33.5
+npm install image-optimizer-ssim@^0.3.1 sharp@0.33.5
 ```
 
-The previous scoped package [`@mhm-2024/image-optimizer@0.2.1`](https://www.npmjs.com/package/@mhm-2024/image-optimizer)
-remains supported as the previous stable release for the Node.js and TypeScript
-API without the CLI.
+CommonJS package with TypeScript declarations and the `image-optimizer-ssim` CLI.
+For the Node.js/TS API without the CLI, [`@mhm-2024/image-optimizer@0.2.1`](https://www.npmjs.com/package/@mhm-2024/image-optimizer)
+remains supported.
 
-Use this library for static image uploads or responsive thumbnails when you
-want to compare WebP byte sizes against a measured SSIM target. For a single
-fixed quality, direct Sharp avoids the extra encodes. See the
-[tool selection guide](https://github.com/mohammadhojjat-dev/image-optimizer/blob/main/skills/ssim-webp/SKILL.md) for trade-offs and
-[benchmarks](https://github.com/mohammadhojjat-dev/image-optimizer/blob/main/VERIFICATION.md#bounded-measurement-resource-check).
+### Quick start
+
+This Node example creates its own input. Replace it with your uploaded Buffer:
+
+```js
+const sharp = require('sharp');
+const { optimize } = require('image-optimizer-ssim');
+
+async function main() {
+  const input = await sharp({
+    create: { width: 960, height: 480, channels: 3, background: 'teal' }
+  }).png().toBuffer();
+  const result = await optimize(input, { width: 800 });
+  if (!result.thresholdMet) console.warn('Below target', result.actualSsim, result.targetSsim);
+  console.log(result.format, result.width, result.height, result.buffer.length);
+  return result;
+}
+
+main().catch(error => { console.error(error); process.exitCode = 1; });
+```
+
+Expect `webp 800 400` followed by the encoded byte count. CLI example:
+
+```sh
+npx image-optimizer-ssim input.png --output output.webp --width 800 --min-ssim 0.98 --on-threshold-failure best-effort --json
+```
+
+- **Limits**: static inputs only (animation, multi-page, and vector inputs are
+  rejected), WebP output only, defaults `16 MiB` (`maxInputBytes`), `4,194,304`
+  pixels (`maxInputPixels`), `8` variants, `50` evaluations; CLI refuses to
+  overwrite existing files.
+- **Best-effort vs strict**: default `best-effort` returns the max-quality
+  output with `thresholdMet: false` (CLI exit `0`) when the target is missed;
+  `throw` rejects with `THRESHOLD_NOT_MET` (CLI exit `1`); `lossless` encodes
+  and measures one lossless fallback.
 
 ### Local pack before publish
 
@@ -54,28 +85,8 @@ faster and smaller on all three inputs.
 
 ## Use
 
-This Node example creates its own input. Replace it with your uploaded Buffer.
-Storage is up to the caller.
-
-```js
-const sharp = require('sharp');
-const { optimize } = require('image-optimizer-ssim');
-
-async function main() {
-  const input = await sharp({
-    create: { width: 960, height: 480, channels: 3, background: 'teal' }
-  }).png().toBuffer();
-  const result = await optimize(input, { width: 800 });
-  if (!result.thresholdMet) console.warn('Below target', result.actualSsim, result.targetSsim);
-  console.log(result.format, result.width, result.height, result.buffer.length);
-  return result;
-}
-
-main().catch(error => { console.error(error); process.exitCode = 1; });
-```
-
-Expect `webp 800 400` followed by the encoded byte count. A TypeScript background
-job can reject misses and return one result per width in request order.
+A TypeScript background job can reject misses and return one result per width in
+request order (storage is up to the caller):
 
 ```ts
 import { variants } from 'image-optimizer-ssim';
