@@ -4,12 +4,28 @@ SSIM-guided WebP image optimization for Node.js and TypeScript, built on Sharp.
 Convert a Buffer to WebP or generate responsive widths. Each result reports the
 measured similarity and whether it met your target.
 
-**v0.2.0 release candidate; npm latest remains 0.1.0 until published.** The registry's 0.1.0
-doesn't have these new fields, checks or failure policies. To try this checkout,
-run `npm run build && npm pack` with the project dependencies available. In a
-separate Node app, install the local tarball and Sharp as a peer, for example
-`npm install ./mhm-2024-image-optimizer-0.2.0.tgz sharp@0.33.5` after copying the
-tarball there. The package is CommonJS with TypeScript declarations.
+## Install
+
+Install [the package from npm](https://www.npmjs.com/package/@mhm-2024/image-optimizer)
+with its Sharp peer. The package uses CommonJS and includes TypeScript declarations.
+
+```sh
+npm install @mhm-2024/image-optimizer@^0.2.0 sharp@0.33.5
+```
+
+Use this library for static image uploads or responsive thumbnails when you
+want to compare WebP byte sizes against a measured SSIM target. For a single
+fixed quality, direct Sharp avoids the extra encodes. See the
+[tool selection guide](https://github.com/mohammadhojjat-dev/image-optimizer/blob/main/skills/ssim-webp/SKILL.md) for trade-offs and
+[benchmarks](https://github.com/mohammadhojjat-dev/image-optimizer/blob/main/VERIFICATION.md#bounded-measurement-resource-check).
+
+## When does automatic WebP quality selection help?
+
+On a synthetic 480×320 gradient, fixed Sharp Q80 encoded 22,044 bytes at
+0.972350 SSIM. The five-quality search produced 26,644 bytes at 0.981575,
+meeting the 0.98 target. Both methods missed that target on the texture and
+transparent fixtures. Check `thresholdMet` for each output. Fixed Q80 was
+faster and smaller on all three inputs.
 
 ## Use
 
@@ -135,9 +151,9 @@ outputs.
 
 From the repository, run `npm test`, `npm run test:pack` and `npm run benchmark`.
 The pack check uses a temporary app with local dependencies. See
-[verification notes](VERIFICATION.md) for measurements and the blinded
+[verification notes](https://github.com/mohammadhojjat-dev/image-optimizer/blob/main/VERIFICATION.md) for measurements and the blinded
 discovery protocol. The repository includes an optional
-[Agent Skill](skills/ssim-webp/SKILL.md) for tool selection. It is excluded
+[Agent Skill](https://github.com/mohammadhojjat-dev/image-optimizer/blob/main/skills/ssim-webp/SKILL.md) for tool selection. It is excluded
 from npm and has no install or execution hook. No search rank is guaranteed.
 
 ## License
