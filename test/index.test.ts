@@ -210,6 +210,33 @@ test('longest edge bounds measurement in both directions for one-pixel strips', 
   }
 });
 
+test('reports finite below-1 SSIM and threshold miss on tiny and strip RGBA inputs at q1', async () => {
+  const cases: Array<[number, number, number, number]> = [
+    [1, 1, 1, 1],
+    [2, 2, 2, 2],
+    [16383, 1, 512, 1],
+    [16000, 2, 512, 1],
+  ];
+  for (const [width, height, measurementWidth, measurementHeight] of cases) {
+    const raw = Buffer.alloc(width * height * 4);
+    for (let j = 0; j < width * height; j++) {
+      raw[j * 4] = (31 * j + 17) % 256;
+      raw[j * 4 + 1] = (7 * j + 19) % 256;
+      raw[j * 4 + 2] = (17 * j + 71) % 256;
+      raw[j * 4 + 3] = j % 5 ? 255 : 131;
+    }
+    const input = await sharp(raw, { raw: { width, height, channels: 4 } }).png().toBuffer();
+    const result = await optimize(input, { minQuality: 1, maxQuality: 1, minSsim: 1 });
+    assert.deepEqual([result.width, result.height], [width, height]);
+    assert.deepEqual([result.measurementWidth, result.measurementHeight], [measurementWidth, measurementHeight]);
+    assert.equal(Number.isFinite(result.actualSsim), true);
+    assert.ok(result.actualSsim >= 0 && result.actualSsim < 1);
+    assert.equal(result.thresholdMet, false);
+    const meta = await sharp(result.buffer).metadata();
+    assert.equal(meta.format, 'webp');
+  }
+});
+
 test('normalizes grayscale, CMYK and ICC-tagged inputs and strips metadata', async () => {
   const input = await photo(80, 48);
   for (const source of [

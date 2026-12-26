@@ -1,23 +1,48 @@
-# @mhm-2024/image-optimizer
+# image-optimizer-ssim
 
-SSIM-guided WebP image optimization for Node.js and TypeScript, built on Sharp.
-Convert a Buffer to WebP or generate responsive widths. Each result reports the
-measured similarity and whether it met your target.
+SSIM-guided WebP image optimization and compression for Node.js, TypeScript,
+and the command line (`image-optimizer-ssim`), built on Sharp. Convert a Buffer
+or local image file to WebP, or generate responsive WebP widths. Each result
+reports the measured similarity and whether it met your target.
 
 ## Install
 
-Install [the package from npm](https://www.npmjs.com/package/@mhm-2024/image-optimizer)
-with its Sharp peer. The package uses CommonJS and includes TypeScript declarations.
+After publication, install [`image-optimizer-ssim`](https://www.npmjs.com/package/image-optimizer-ssim)
+from npm with its Sharp peer. The package uses CommonJS, includes TypeScript
+declarations, and provides the `image-optimizer-ssim` CLI binary.
 
 ```sh
-npm install @mhm-2024/image-optimizer@^0.2.0 sharp@0.33.5
+npm install image-optimizer-ssim@^0.3.0 sharp@0.33.5
 ```
+
+The previous scoped package [`@mhm-2024/image-optimizer@0.2.1`](https://www.npmjs.com/package/@mhm-2024/image-optimizer)
+remains supported as the previous stable release for the Node.js and TypeScript
+API without the CLI.
 
 Use this library for static image uploads or responsive thumbnails when you
 want to compare WebP byte sizes against a measured SSIM target. For a single
 fixed quality, direct Sharp avoids the extra encodes. See the
 [tool selection guide](https://github.com/mohammadhojjat-dev/image-optimizer/blob/main/skills/ssim-webp/SKILL.md) for trade-offs and
 [benchmarks](https://github.com/mohammadhojjat-dev/image-optimizer/blob/main/VERIFICATION.md#bounded-measurement-resource-check).
+
+### Local pack before publish
+
+From a clean checkout of [the GitHub repository](https://github.com/mohammadhojjat-dev/image-optimizer),
+build and pack the tarball into a temporary consumer app before publishing:
+
+```sh
+npm ci &&
+pack_dir=$(mktemp -d) &&
+npm run build && npm pack --pack-destination "$pack_dir" &&
+mkdir "$pack_dir/consumer" && cd "$pack_dir/consumer" &&
+npm init -y && npm install ../*.tgz sharp@0.33.5 &&
+node -e "require('sharp')({ create: { width: 320, height: 160, channels: 3, background: 'teal' } }).png().toFile('input.png')" &&
+./node_modules/.bin/image-optimizer-ssim input.png --output output.webp --width 800 --min-ssim 0.98 --on-threshold-failure best-effort --json
+```
+
+Check both the exit code (`0` success, `1` runtime/input/strict-threshold error,
+`2` option error) and `thresholdMet` in the JSON output, because
+`--on-threshold-failure best-effort` exits `0` even when `thresholdMet` is `false`.
 
 ## When does automatic WebP quality selection help?
 
@@ -34,7 +59,7 @@ Storage is up to the caller.
 
 ```js
 const sharp = require('sharp');
-const { optimize } = require('@mhm-2024/image-optimizer');
+const { optimize } = require('image-optimizer-ssim');
 
 async function main() {
   const input = await sharp({
@@ -53,12 +78,39 @@ Expect `webp 800 400` followed by the encoded byte count. A TypeScript backgroun
 job can reject misses and return one result per width in request order.
 
 ```ts
-import { variants } from '@mhm-2024/image-optimizer';
+import { variants } from 'image-optimizer-ssim';
 
 export async function makeSizes(input: Buffer) {
   return variants(input, [200, 800], { minSsim: 0.98, onThresholdFailure: 'throw' });
 }
 ```
+
+## CLI (`image-optimizer-ssim`)
+
+Run `image-optimizer-ssim <input> --output <path.webp>` (installed locally or
+via `npx image-optimizer-ssim` after publication).
+
+- **Arguments**: one existing regular input file (up to 16 MiB) and one
+  `--output <path.webp>` destination. Optional `--width` (`1..16383`),
+  `--min-ssim` (`0..1`), `--on-threshold-failure` (`best-effort | lossless | throw`),
+  `--json` (default), `--help`. Duplicate or unknown options are rejected.
+- **JSON and exit contract**:
+  - Exit `0`: single-line JSON on `stdout` (`schemaVersion: 1`, `ok: true`,
+    `output`, and optimizer metadata without `buffer`), including honest
+    `best-effort` threshold misses (`thresholdMet: false`). `--help` prints
+    human usage text; `--json --help` prints `{ schemaVersion: 1, ok: true, help }`.
+  - Exit `1`: runtime, input, limit, filesystem, or strict threshold failure;
+    single-line JSON on `stderr` (`schemaVersion: 1`, `ok: false`,
+    `error: { code, message }`) and empty `stdout`.
+  - Exit `2`: CLI syntax or argument error; single-line JSON on `stderr` and
+    empty `stdout`.
+- **Filesystem safety**: opens input non-blocking and rejects non-regular
+  files (such as FIFOs) and inputs over 16 MiB. Refuses existing destinations
+  (no overwrite), symlinks, and identical input/output paths. Resolves the
+  output parent directory physically once (`realpath`), writes to a
+  same-directory unique temporary directory, and publishes via exclusive
+  `fs.link`; fails safely without an overwrite-capable `rename` fallback on
+  Linux or filesystems where hard-links are unsupported.
 
 ## How selection works
 
@@ -150,11 +202,14 @@ outputs.
 ## Verification and discovery
 
 From the repository, run `npm test`, `npm run test:pack` and `npm run benchmark`.
-The pack check uses a temporary app with local dependencies. See
+The pack check uses a temporary app with local dependencies. See [contributing notes](https://github.com/mohammadhojjat-dev/image-optimizer/blob/main/CONTRIBUTING.md),
 [verification notes](https://github.com/mohammadhojjat-dev/image-optimizer/blob/main/VERIFICATION.md) for measurements and the blinded
-discovery protocol. The repository includes an optional
-[Agent Skill](https://github.com/mohammadhojjat-dev/image-optimizer/blob/main/skills/ssim-webp/SKILL.md) for tool selection. It is excluded
-from npm and has no install or execution hook. No search rank is guaranteed.
+discovery protocol, and [the npm package](https://www.npmjs.com/package/image-optimizer-ssim)
+(or [`@mhm-2024/image-optimizer`](https://www.npmjs.com/package/@mhm-2024/image-optimizer)
+for `0.2.1` without CLI). The repository includes an optional
+[Agent Skill](https://github.com/mohammadhojjat-dev/image-optimizer/blob/main/skills/ssim-webp/SKILL.md)
+for tool selection. It is excluded from npm and has no install or execution
+hook. No search rank is guaranteed.
 
 ## License
 
