@@ -71,7 +71,7 @@ async function main() {
       installDir
     );
 
-    const sharp = require(path.join(installDir, 'node_modules', 'sharp'));
+    const sharp = require('sharp');
     const pkgDir = path.join(installDir, 'node_modules', 'image-optimizer-ssim');
     const cliPath = path.join(pkgDir, 'dist', 'cli.js');
     assert.ok(fs.existsSync(cliPath), 'Expected installed CLI at ' + cliPath);
