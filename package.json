@@ -11,7 +11,7 @@
   "types": "dist/index.d.ts",
   "bin": { "image-optimizer-ssim": "dist/cli.js" },
   "files": ["dist"],
-  "engines": { "node": "^18.17.0 || ^20.3.0 || >=21.0.0" },
+  "engines": { "node": ">=20.9.0" },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "benchmark": "tsc -p tsconfig.test.json && node build-test/test/benchmark.js",
@@ -19,7 +19,7 @@
     "test:pack": "npm run build && sh test/packed.sh",
     "prepublishOnly": "npm run build && npm test"
   },
-  "peerDependencies": { "sharp": ">=0.33" },
+  "peerDependencies": { "sharp": ">=0.35.6" },
   "dependencies": { "ssim.js": "^3.5.0" },
-  "devDependencies": { "@types/node": "^22", "sharp": "^0.33.5", "typescript": "~5.7" }
+  "devDependencies": { "@types/node": "^22", "sharp": "0.35.6", "typescript": "~5.7" }
 }
