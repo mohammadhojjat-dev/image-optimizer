@@ -47,6 +47,8 @@ Expect `webp 800 400` followed by the encoded byte count. CLI example:
 npx image-optimizer-ssim input.png --output output.webp --width 800 --min-ssim 0.98 --on-threshold-failure best-effort --json
 ```
 
+For other languages (Python, Go, Rust, PHP, Java), see the [CLI wrapper examples](https://github.com/mohammadhojjat-dev/image-optimizer/tree/main/examples); these are thin CLI wrappers, not native SDKs.
+
 - **Limits**: static inputs only (animation, multi-page, and vector inputs are
   rejected), WebP output only, defaults `16 MiB` (`maxInputBytes`), `4,194,304`
   pixels (`maxInputPixels`), `8` variants, `50` evaluations; CLI refuses to
