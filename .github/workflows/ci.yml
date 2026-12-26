@@ -11,4 +11,6 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: '${{ matrix.node }}' }
       - run: npm ci
+      - if: matrix.node == 22 || matrix.node == 24
+        run: npm install --no-save --package-lock=false sharp@0.35.6
       - run: npm test && npm run test:pack

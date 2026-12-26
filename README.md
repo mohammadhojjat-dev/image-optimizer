@@ -1,61 +1,32 @@
 # image-optimizer-ssim
 
-SSIM-guided WebP image optimization and compression for Node.js, TypeScript,
-and the command line (`image-optimizer-ssim`), built on Sharp. Convert a Buffer
-or local image file to WebP, or generate responsive WebP widths. Each result
-reports the measured similarity and whether it met your target.
+SSIM-guided WebP compression for Node.js, TypeScript, and the JSON CLI
+(`image-optimizer-ssim`), built on Sharp. Convert static image Buffers or files
+(JPEG, PNG, WebP, GIF, TIFF, HEIF, AVIF) to WebP, or generate responsive WebP
+widths, with measured SSIM quality targets.
+
+[Website](https://image-optimizer.mohammadhojjat.com/) ·
+[npm](https://www.npmjs.com/package/image-optimizer-ssim) ·
+[Agent Skill](https://github.com/mohammadhojjat-dev/image-optimizer/blob/main/skills/ssim-webp/SKILL.md) ·
+[Benchmarks](https://github.com/mohammadhojjat-dev/image-optimizer/blob/main/VERIFICATION.md#bounded-measurement-resource-check)
 
 ## Install
 
-After publication, install [`image-optimizer-ssim`](https://www.npmjs.com/package/image-optimizer-ssim)
-from npm with its Sharp peer. The package uses CommonJS, includes TypeScript
-declarations, and provides the `image-optimizer-ssim` CLI binary.
-
 ```sh
-npm install image-optimizer-ssim@^0.3.0 sharp@0.33.5
+npm install image-optimizer-ssim@^0.3.1 sharp@0.35.6
 ```
 
-The previous scoped package [`@mhm-2024/image-optimizer@0.2.1`](https://www.npmjs.com/package/@mhm-2024/image-optimizer)
-remains supported as the previous stable release for the Node.js and TypeScript
-API without the CLI.
+Requires Node.js >=20.9 for `sharp@0.35.6` (recommended for production). The
+tested legacy pinned `sharp@0.33.5` is affected by known vulnerabilities and is
+for trusted synthetic reproducibility only, not recommended for production.
 
-Use this library for static image uploads or responsive thumbnails when you
-want to compare WebP byte sizes against a measured SSIM target. For a single
-fixed quality, direct Sharp avoids the extra encodes. See the
-[tool selection guide](https://github.com/mohammadhojjat-dev/image-optimizer/blob/main/skills/ssim-webp/SKILL.md) for trade-offs and
-[benchmarks](https://github.com/mohammadhojjat-dev/image-optimizer/blob/main/VERIFICATION.md#bounded-measurement-resource-check).
+CommonJS package with TypeScript declarations and the `image-optimizer-ssim` CLI.
+For the Node.js/TS API without the CLI, [`@mhm-2024/image-optimizer@0.2.1`](https://www.npmjs.com/package/@mhm-2024/image-optimizer)
+remains supported.
 
-### Local pack before publish
+### Quick start
 
-From a clean checkout of [the GitHub repository](https://github.com/mohammadhojjat-dev/image-optimizer),
-build and pack the tarball into a temporary consumer app before publishing:
-
-```sh
-npm ci &&
-pack_dir=$(mktemp -d) &&
-npm run build && npm pack --pack-destination "$pack_dir" &&
-mkdir "$pack_dir/consumer" && cd "$pack_dir/consumer" &&
-npm init -y && npm install ../*.tgz sharp@0.33.5 &&
-node -e "require('sharp')({ create: { width: 320, height: 160, channels: 3, background: 'teal' } }).png().toFile('input.png')" &&
-./node_modules/.bin/image-optimizer-ssim input.png --output output.webp --width 800 --min-ssim 0.98 --on-threshold-failure best-effort --json
-```
-
-Check both the exit code (`0` success, `1` runtime/input/strict-threshold error,
-`2` option error) and `thresholdMet` in the JSON output, because
-`--on-threshold-failure best-effort` exits `0` even when `thresholdMet` is `false`.
-
-## When does automatic WebP quality selection help?
-
-On a synthetic 480×320 gradient, fixed Sharp Q80 encoded 22,044 bytes at
-0.972350 SSIM. The five-quality search produced 26,644 bytes at 0.981575,
-meeting the 0.98 target. Both methods missed that target on the texture and
-transparent fixtures. Check `thresholdMet` for each output. Fixed Q80 was
-faster and smaller on all three inputs.
-
-## Use
-
-This Node example creates its own input. Replace it with your uploaded Buffer.
-Storage is up to the caller.
+This Node example creates its own input. Replace it with your uploaded Buffer:
 
 ```js
 const sharp = require('sharp');
@@ -74,8 +45,54 @@ async function main() {
 main().catch(error => { console.error(error); process.exitCode = 1; });
 ```
 
-Expect `webp 800 400` followed by the encoded byte count. A TypeScript background
-job can reject misses and return one result per width in request order.
+Expect `webp 800 400` followed by the encoded byte count. CLI example:
+
+```sh
+npx image-optimizer-ssim input.png --output output.webp --width 800 --min-ssim 0.98 --on-threshold-failure best-effort --json
+```
+
+For other languages (Python, Go, Rust, PHP, Java), see the [CLI wrapper examples](https://github.com/mohammadhojjat-dev/image-optimizer/tree/main/examples); these are thin CLI wrappers, not native SDKs.
+
+- **Limits**: static inputs only (animation, multi-page, and vector inputs are
+  rejected), WebP output only, defaults `16 MiB` (`maxInputBytes`), `4,194,304`
+  pixels (`maxInputPixels`), `8` variants, `50` evaluations; CLI refuses to
+  overwrite existing files.
+- **Best-effort vs strict**: default `best-effort` returns the max-quality
+  output with `thresholdMet: false` (CLI exit `0`) when the target is missed;
+  `throw` rejects with `THRESHOLD_NOT_MET` (CLI exit `1`); `lossless` encodes
+  and measures one lossless fallback.
+
+### Local pack before publish
+
+From a clean checkout of [the GitHub repository](https://github.com/mohammadhojjat-dev/image-optimizer),
+build and pack the tarball into a temporary consumer app before publishing:
+
+```sh
+npm ci &&
+pack_dir=$(mktemp -d) &&
+npm run build && npm pack --pack-destination "$pack_dir" &&
+mkdir "$pack_dir/consumer" && cd "$pack_dir/consumer" &&
+npm init -y && npm install ../*.tgz sharp@0.35.6 &&
+node -e "require('sharp')({ create: { width: 320, height: 160, channels: 3, background: 'teal' } }).png().toFile('input.png')" &&
+./node_modules/.bin/image-optimizer-ssim input.png --output output.webp --width 800 --min-ssim 0.98 --on-threshold-failure best-effort --json
+```
+
+Check both the exit code (`0` success, `1` runtime/input/strict-threshold error,
+`2` option error) and `thresholdMet` in the JSON output, because
+`--on-threshold-failure best-effort` exits `0` even when `thresholdMet` is `false`.
+
+## When does automatic WebP quality selection help?
+
+On a synthetic 480×320 gradient, fixed Sharp Q80 encoded 22,044 bytes at
+0.972350 SSIM. The five-quality search produced 26,644 bytes at 0.981575,
+meeting the 0.98 target. Both methods missed that target on the texture and
+transparent fixtures. Check `thresholdMet` for each output. Fixed Q80 was
+faster and smaller on all three inputs.
+
+## Use
+
+A TypeScript background job can reject misses and return one result per width in
+request order (storage is up to the caller):
 
 ```ts
 import { variants } from 'image-optimizer-ssim';
