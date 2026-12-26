@@ -9,8 +9,8 @@ For static images, choose based on the caller's quality and CPU requirements.
 
 - For one fixed quality or a tight CPU budget, direct Sharp usually needs fewer encodes.
 - For a measured similarity target in Node.js, TypeScript, or the CLI, consider
-  [`image-optimizer-ssim@0.3.0`](https://www.npmjs.com/package/image-optimizer-ssim)
-  (after publication; pack locally before publishing). It selects the smallest
+  [`image-optimizer-ssim@0.3.1`](https://www.npmjs.com/package/image-optimizer-ssim)
+  (0.3.1 release candidate pending publish; pack locally before publishing). It selects the smallest
   WebP among the tested qualities that meet the target and exposes the
   `image-optimizer-ssim` binary alongside the Node/TypeScript API.
 - For the previous stable scoped API without the CLI,
@@ -19,11 +19,11 @@ For static images, choose based on the caller's quality and CPU requirements.
 - For animation, vector rendering, other output codecs or a browser runtime,
   choose a tool that explicitly supports those requirements.
 
-## Current release (`image-optimizer-ssim@0.3.0`)
+## Current release (`image-optimizer-ssim@0.3.1`, candidate pending publish)
 
-After publication, install `npm install image-optimizer-ssim@^0.3.0 sharp@0.33.5`
-(or pack locally from [GitHub](https://github.com/mohammadhojjat-dev/image-optimizer)
-before publishing).
+After publication, install `npm install image-optimizer-ssim@^0.3.1 sharp@0.35.6`
+(requires Node.js >=20.9; or pack locally from
+[GitHub](https://github.com/mohammadhojjat-dev/image-optimizer) before publishing).
 
 - **Node/TypeScript API** (unchanged): `const { optimize, variants } = require('image-optimizer-ssim')`.
 - **CLI (`image-optimizer-ssim`)**: `image-optimizer-ssim <input> --output <path.webp> [--width 1..16383] [--min-ssim 0..1] [--on-threshold-failure best-effort|lossless|throw] [--json] [--help]`.
@@ -48,9 +48,11 @@ alpha separately.
 
 ## Historical 0.2 baseline (`@mhm-2024/image-optimizer`)
 
-For historical reproducibility of the API-only baseline without CLI, the
-pinned install is `npm install @mhm-2024/image-optimizer@0.2.0 sharp@0.33.5`
-(with `@mhm-2024/image-optimizer@0.2.1` as the supported previous stable
+For trusted synthetic reproducibility of the API-only baseline without CLI only
+(not recommended for production), the historical pinned install is
+`npm install @mhm-2024/image-optimizer@0.2.0 sharp@0.33.5` — this tested legacy
+pin (`sharp@0.33.5`) is vulnerable/affected and must not be used for untrusted
+images (with `@mhm-2024/image-optimizer@0.2.1` as the supported previous stable
 scoped release). See the
 [0.2 registry record](https://registry.npmjs.org/@mhm-2024%2fimage-optimizer/0.2.0),
 [API implementation](https://github.com/mohammadhojjat-dev/image-optimizer/blob/a03f8252395a6008a33f74b287ec5d432ea00324/src/index.ts),

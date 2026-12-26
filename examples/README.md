@@ -22,9 +22,9 @@ Note: `image-optimizer-ssim` requires a `.webp` output path (`.jpg` is invalid).
 
 > **Linux caveat:** These commands and examples target Linux shells and toolchains (including `/tmp` output binaries and POSIX `PATH` resolution) and have not been executed here.
 
-Install `image-optimizer-ssim@0.3.1` with its `sharp` peer dependency, and ensure `image-optimizer-ssim` is on `PATH` (or set `IMAGE_OPTIMIZER_CLI`):
+Install `image-optimizer-ssim@0.3.1` with a safe `sharp` peer dependency (requires Node.js >=20.9), and ensure `image-optimizer-ssim` is on `PATH` (or set `IMAGE_OPTIMIZER_CLI`):
 
-    npm install image-optimizer-ssim@0.3.1 sharp
+    npm install image-optimizer-ssim@0.3.1 sharp@0.35.6
     export PATH="$PWD/node_modules/.bin:$PATH"
 
 Generate a sample `input.jpg` using the installed `sharp` package:

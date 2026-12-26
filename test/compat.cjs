@@ -67,7 +67,7 @@ async function main() {
       JSON.stringify({ name: 'compat-smoke', private: true, version: '1.0.0' }, null, 2)
     );
     runNode(
-      [npmCli, 'install', '--no-audit', '--no-fund', tarballPath, 'sharp@0.33.5'],
+      [npmCli, 'install', '--no-audit', '--no-fund', tarballPath, 'sharp@0.35.6'],
       installDir
     );
 

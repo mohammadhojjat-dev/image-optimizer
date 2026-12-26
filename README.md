@@ -13,8 +13,12 @@ widths, with measured SSIM quality targets.
 ## Install
 
 ```sh
-npm install image-optimizer-ssim@^0.3.1 sharp@0.33.5
+npm install image-optimizer-ssim@^0.3.1 sharp@0.35.6
 ```
+
+Requires Node.js >=20.9 for `sharp@0.35.6` (recommended for production). The
+tested legacy pinned `sharp@0.33.5` is affected by known vulnerabilities and is
+for trusted synthetic reproducibility only, not recommended for production.
 
 CommonJS package with TypeScript declarations and the `image-optimizer-ssim` CLI.
 For the Node.js/TS API without the CLI, [`@mhm-2024/image-optimizer@0.2.1`](https://www.npmjs.com/package/@mhm-2024/image-optimizer)
@@ -68,7 +72,7 @@ npm ci &&
 pack_dir=$(mktemp -d) &&
 npm run build && npm pack --pack-destination "$pack_dir" &&
 mkdir "$pack_dir/consumer" && cd "$pack_dir/consumer" &&
-npm init -y && npm install ../*.tgz sharp@0.33.5 &&
+npm init -y && npm install ../*.tgz sharp@0.35.6 &&
 node -e "require('sharp')({ create: { width: 320, height: 160, channels: 3, background: 'teal' } }).png().toFile('input.png')" &&
 ./node_modules/.bin/image-optimizer-ssim input.png --output output.webp --width 800 --min-ssim 0.98 --on-threshold-failure best-effort --json
 ```

@@ -27,7 +27,9 @@ jobs:
           cache: 'npm'
 
       - name: Install dependencies
-        run: npm ci
+        run: |
+          npm ci
+          npm install --no-save --package-lock=false sharp@0.35.6
 
       - name: Build
         run: npm run build
@@ -62,6 +64,7 @@ jobs:
       - name: Install dependencies and build
         run: |
           npm ci
+          npm install --no-save --package-lock=false sharp@0.35.6
           npm run build
 
       - name: Run language examples
@@ -79,7 +82,7 @@ jobs:
           test -n "$TARBALL"
 
           printf '{"name":"examples-smoke","private":true,"version":"1.0.0"}\n' > "$INSTALL_DIR/package.json"
-          npm install --prefix "$INSTALL_DIR" --no-audit --no-fund "$TARBALL" sharp@0.33.5 >/dev/null
+          npm install --prefix "$INSTALL_DIR" --no-audit --no-fund "$TARBALL" sharp@0.35.6 >/dev/null
 
           export IMAGE_OPTIMIZER_CLI="$(realpath "$INSTALL_DIR/node_modules/.bin/image-optimizer-ssim")"
           test -x "$IMAGE_OPTIMIZER_CLI"
