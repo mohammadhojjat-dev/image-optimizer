@@ -1,0 +1,140 @@
+{
+  "note": "Unmodified third-party files, pinned to a commit and a sha256. Images are downloaded on first run and are not committed. The license field is the repository or image licence stated by the source; recheck it before redistributing a file.",
+  "images": [
+    {
+      "id": "dogs-lawn",
+      "content": "Two dogs on grass, 1024x768, 4:2:0",
+      "url": "https://raw.githubusercontent.com/tensorflow/tfjs-examples/51430d697acd332f9d89fefe6df2fd90537d9e96/firebase-object-detection-node/image.jpeg",
+      "sha256": "44a0906da7d362f0fa333eee4838bbdbda92ec312dc7d226c92522d4bd8aeb8d",
+      "source": "tensorflow/tfjs-examples",
+      "license": "Apache-2.0 (repository)",
+      "expect": "supported"
+    },
+    {
+      "id": "city-night",
+      "content": "Night architecture, exposure fusion result, 640x480, 4:2:0",
+      "url": "https://raw.githubusercontent.com/opencv/opencv/16f4c7aef1524cb38dd9cfea8b82167116d648d0/doc/py_tutorials/py_photo/py_hdr/images/fusion_mertens.jpg",
+      "sha256": "55c82505db9ff727217f17bacf29f2117754a490d224425dbb51391858b42b85",
+      "source": "opencv/opencv",
+      "license": "Apache-2.0 (repository)",
+      "expect": "supported"
+    },
+    {
+      "id": "blueberries",
+      "content": "Macro texture, 615x409, 4:2:0",
+      "url": "https://raw.githubusercontent.com/mdn/learning-area/21973263ba859ff3477919087b488157f9d618a6/html/multimedia-and-embedding/tasks/images/blueberries.jpg",
+      "sha256": "02faf379bb0a9962f6d17f18f5537b785142286a9fa3a00c48d6c0034c64ac23",
+      "source": "mdn/learning-area",
+      "license": "CC0-1.0 (repository)",
+      "expect": "supported"
+    },
+    {
+      "id": "grace-hopper",
+      "content": "Studio portrait, 512x600, 4:2:0",
+      "url": "https://raw.githubusercontent.com/matplotlib/matplotlib/9a6b98302be760c9e0f21def12ab323fd3e1f517/lib/matplotlib/mpl-data/sample_data/grace_hopper.jpg",
+      "sha256": "a8ca6d734765703b09728ab47fe59f473d93ae3967fc24c7c0288c3c7adb7130",
+      "source": "matplotlib/matplotlib",
+      "license": "Public domain (US Navy photograph)",
+      "expect": "supported"
+    },
+    {
+      "id": "balloons-sky",
+      "content": "Saturated subjects on smooth sky, 500x333, 4:2:0",
+      "url": "https://raw.githubusercontent.com/mdn/css-examples/51c8a0a871c4f1bbfba92403b491f897d968d2d8/images/small-balloons.jpg",
+      "sha256": "23f3fdc88739a387d2509f2b4dd21d9da0898a29ae15c17362a94bd4156c1801",
+      "source": "mdn/css-examples",
+      "license": "CC0-1.0 (repository)",
+      "expect": "supported"
+    },
+    {
+      "id": "vulture-sky",
+      "content": "Fine feather detail on flat sky, 400x400, 4:2:0",
+      "url": "https://raw.githubusercontent.com/mdn/dom-examples/482bdd4e805ba5f683d3817af531b8250d179e3f/history-api/images/vulture.jpg",
+      "sha256": "a7cb1f0f2d104b38478e6fe9ea3c67dc95b4e70dee3c317640f1724f32c14b3b",
+      "source": "mdn/dom-examples",
+      "license": "CC0-1.0 (repository)",
+      "expect": "supported"
+    },
+    {
+      "id": "rhino-water",
+      "content": "Water and skin texture, 300x227, 4:4:4",
+      "url": "https://raw.githubusercontent.com/mdn/dom-examples/482bdd4e805ba5f683d3817af531b8250d179e3f/canvas/pixel-manipulation/assets/rhino.jpg",
+      "sha256": "dbf374e9c6fc4cb90df245e1b6283f314c11ab966c1a62b607dc0c2d969ff474",
+      "source": "mdn/dom-examples",
+      "license": "CC0-1.0 (repository)",
+      "expect": "supported"
+    },
+    {
+      "id": "rose",
+      "content": "Saturated red flower, 227x149, 4:2:0",
+      "url": "https://raw.githubusercontent.com/libjpeg-turbo/libjpeg-turbo/a09e1684e478f24a7d37b2413e4e4367b0157541/testimages/testorig.jpg",
+      "sha256": "acc6ec555d41d15b368320edaa3b20958ee6fa97cb6e4a18d1213d5ae8bec73b",
+      "source": "libjpeg-turbo/libjpeg-turbo",
+      "license": "IJG / BSD-3-Clause (repository)",
+      "expect": "supported"
+    },
+    {
+      "id": "larch-exif",
+      "content": "Baseline photo with EXIF, 960x640",
+      "url": "https://raw.githubusercontent.com/mdn/learning-area/21973263ba859ff3477919087b488157f9d618a6/html/multimedia-and-embedding/tasks/images/larch.jpg",
+      "sha256": "75f887bd5e07fcf0c54a47d59ba51a13e85b7a42eec43ba951aeb24b87926ece",
+      "source": "mdn/learning-area",
+      "license": "CC0-1.0 (repository)",
+      "expect": "UNSUPPORTED_JPEG_METADATA"
+    },
+    {
+      "id": "rocket-icc",
+      "content": "Baseline photo with an ICC profile, 640x427",
+      "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/e880b51bfb60ce339cb3931851cd035d15133519/src/_skimage2/data/rocket.jpg",
+      "sha256": "c2dd0de7c538df8d111e479619b129464d0269d0ae5fd18ca91d33a7fdfea95c",
+      "source": "scikit-image/scikit-image",
+      "license": "CC0-1.0 (SpaceX photograph)",
+      "expect": "UNSUPPORTED_JPEG_METADATA"
+    },
+    {
+      "id": "cmyk-exif",
+      "content": "CMYK sample; its EXIF segment comes first, so metadata is the reported reason, 100x100",
+      "url": "https://raw.githubusercontent.com/python-pillow/Pillow/41b6b009beb5864cb0fb09611bde7618fb63657d/Tests/images/pil_sample_cmyk.jpg",
+      "sha256": "1086f923d60bb5d6c4f2d3f7f56ba5d315d98e6f19ee8c8797dabac630c8ae80",
+      "source": "python-pillow/Pillow",
+      "license": "MIT-CMU (repository)",
+      "expect": "UNSUPPORTED_JPEG_METADATA"
+    },
+    {
+      "id": "jungle-progressive",
+      "content": "Progressive photo, 1024x768",
+      "url": "https://raw.githubusercontent.com/mdn/dom-examples/482bdd4e805ba5f683d3817af531b8250d179e3f/view-transitions/spa/images/jungle-coast.jpg",
+      "sha256": "ad64741d6bae1cd5e320f9a834db8d991856481d733655278ad9e89d40db9cb8",
+      "source": "mdn/dom-examples",
+      "license": "CC0-1.0 (repository)",
+      "expect": "UNSUPPORTED_JPEG_ENCODING"
+    },
+    {
+      "id": "hopper-gray",
+      "content": "Grayscale portrait, 128x128",
+      "url": "https://raw.githubusercontent.com/python-pillow/Pillow/41b6b009beb5864cb0fb09611bde7618fb63657d/Tests/images/hopper_gray.jpg",
+      "sha256": "4cfdb8492e03e6040bcb25b1bf8e8c7b4147ee1ca3cf9e12223157acaaa101f0",
+      "source": "python-pillow/Pillow",
+      "license": "MIT-CMU (repository)",
+      "expect": "UNSUPPORTED_JPEG_COLOR"
+    },
+    {
+      "id": "retina-large",
+      "content": "Baseline photo above the 1 MP cap, 1411x1411",
+      "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/e880b51bfb60ce339cb3931851cd035d15133519/src/_skimage2/data/retina.jpg",
+      "sha256": "38a07f36f27f095e818aea7b96d34202c05176d30253c66733f2e00379e9e0e6",
+      "source": "scikit-image/scikit-image",
+      "license": "CC0-1.0 (Mikael Häggström)",
+      "expect": "OVERSIZED_JPEG"
+    },
+    {
+      "id": "truncated",
+      "content": "File cut off inside its headers, 400 bytes",
+      "url": "https://raw.githubusercontent.com/scikit-image/scikit-image/e880b51bfb60ce339cb3931851cd035d15133519/src/_skimage2/data/truncated.jpg",
+      "sha256": "4c226038acc78012d335efba29c6119a24444a886842182b7e18db378f4a557d",
+      "source": "scikit-image/scikit-image",
+      "license": "BSD-3-Clause (repository)",
+      "expect": "MALFORMED_JPEG"
+    }
+  ]
+}
