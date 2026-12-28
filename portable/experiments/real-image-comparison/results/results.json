@@ -1,0 +1,1723 @@
+{
+  "generatedAt": "2026-12-28T05:25:55.985Z",
+  "environment": {
+    "node": "v24.11.1",
+    "platform": "linux x64",
+    "cpu": "Intel(R) Core(TM) i5-8365U CPU @ 1.60GHz",
+    "logicalCpus": 8,
+    "browser": "159.0.8154.112",
+    "sharp": "0.35.6",
+    "libvips": "8.18.8",
+    "libwebp": "1.6.0",
+    "sharpConcurrency": 1
+  },
+  "settings": {
+    "portable": {
+      "mode": "strict",
+      "qualities": [
+        50,
+        60,
+        70,
+        80,
+        90
+      ]
+    },
+    "sharp": {
+      "format": "webp",
+      "onThresholdFailure": "throw",
+      "minQuality": 50,
+      "maxQuality": 90,
+      "step": 10,
+      "maxSsimDimension": 256,
+      "maxInputBytes": 4194304,
+      "maxInputPixels": 1000000
+    },
+    "targets": [
+      0.95,
+      0.98
+    ],
+    "widths": [
+      null,
+      320
+    ],
+    "measuredRuns": 3,
+    "portableLimits": {
+      "maxSourceBytes": 4194304,
+      "maxPixels": 1000000,
+      "maxDimension": 4096,
+      "measureMaxEdge": 256,
+      "maxQualities": 5,
+      "defaultQualities": [
+        50,
+        62,
+        74,
+        84,
+        92
+      ],
+      "defaultTargetSsim": 0.95,
+      "defaultTimeoutMs": 15000
+    }
+  },
+  "checks": {
+    "total": 232,
+    "failures": []
+  },
+  "comparisons": [
+    {
+      "id": "dogs-lawn",
+      "maxWidth": null,
+      "target": 0.95,
+      "inputBytes": 298084,
+      "sourceWidth": 1024,
+      "sourceHeight": 768,
+      "referenceAgreement": {
+        "ssim": 1,
+        "psnrDb": null
+      },
+      "portable": {
+        "ok": true,
+        "quality": 50,
+        "reportedSsim": 0.9937761080569589,
+        "width": 1024,
+        "height": 768,
+        "bytes": 133030,
+        "sha256": "ae3e4895c37b2d7d5debad11214426ac915cfc6140776a94a338ff2e9dc3065c",
+        "againstPortableReference": {
+          "ssim": 0.9133236600084633,
+          "psnrDb": 31.12660679461797
+        },
+        "againstSharpReference": {
+          "ssim": 0.9133236600084633,
+          "psnrDb": 31.12660679461797
+        }
+      },
+      "sharp": {
+        "ok": true,
+        "quality": 50,
+        "reportedSsim": 0.9940257731952176,
+        "width": 1024,
+        "height": 768,
+        "bytes": 126560,
+        "sha256": "7af910660351a81024947cde3d553ea31e5eeec597afcb6138fc13f18b17832d",
+        "againstPortableReference": {
+          "ssim": 0.9046545760049286,
+          "psnrDb": 30.82431749815981
+        },
+        "againstSharpReference": {
+          "ssim": 0.9046545760049286,
+          "psnrDb": 30.82431749815981
+        }
+      }
+    },
+    {
+      "id": "dogs-lawn",
+      "maxWidth": null,
+      "target": 0.98,
+      "inputBytes": 298084,
+      "sourceWidth": 1024,
+      "sourceHeight": 768,
+      "referenceAgreement": {
+        "ssim": 1,
+        "psnrDb": null
+      },
+      "portable": {
+        "ok": true,
+        "quality": 50,
+        "reportedSsim": 0.9937761080569589,
+        "width": 1024,
+        "height": 768,
+        "bytes": 133030,
+        "sha256": "ae3e4895c37b2d7d5debad11214426ac915cfc6140776a94a338ff2e9dc3065c",
+        "againstPortableReference": {
+          "ssim": 0.9133236600084633,
+          "psnrDb": 31.12660679461797
+        },
+        "againstSharpReference": {
+          "ssim": 0.9133236600084633,
+          "psnrDb": 31.12660679461797
+        }
+      },
+      "sharp": {
+        "ok": true,
+        "quality": 50,
+        "reportedSsim": 0.9940257731952176,
+        "width": 1024,
+        "height": 768,
+        "bytes": 126560,
+        "sha256": "7af910660351a81024947cde3d553ea31e5eeec597afcb6138fc13f18b17832d",
+        "againstPortableReference": {
+          "ssim": 0.9046545760049286,
+          "psnrDb": 30.82431749815981
+        },
+        "againstSharpReference": {
+          "ssim": 0.9046545760049286,
+          "psnrDb": 30.82431749815981
+        }
+      }
+    },
+    {
+      "id": "dogs-lawn",
+      "maxWidth": 320,
+      "target": 0.95,
+      "inputBytes": 298084,
+      "sourceWidth": 1024,
+      "sourceHeight": 768,
+      "referenceAgreement": {
+        "ssim": 0.9806040016976347,
+        "psnrDb": 35.73666712796061
+      },
+      "portable": {
+        "ok": true,
+        "quality": 60,
+        "reportedSsim": 0.9575591305504237,
+        "width": 320,
+        "height": 240,
+        "bytes": 13246,
+        "sha256": "c7d133d65f884a8d0f7910ccb162f19ca31680ccdd4e96255a3cf7e9fdfdb392",
+        "againstPortableReference": {
+          "ssim": 0.9062299377313313,
+          "psnrDb": 31.36284102572187
+        },
+        "againstSharpReference": {
+          "ssim": 0.8953616261622721,
+          "psnrDb": 30.482555865441242
+        }
+      },
+      "sharp": {
+        "ok": true,
+        "quality": 60,
+        "reportedSsim": 0.9533621969634539,
+        "width": 320,
+        "height": 240,
+        "bytes": 11326,
+        "sha256": "a7bb8456cd47ad302ae56702e761b5b1e27ffdf6dfafc998b262e03f27715418",
+        "againstPortableReference": {
+          "ssim": 0.8645460460295701,
+          "psnrDb": 29.68125358914902
+        },
+        "againstSharpReference": {
+          "ssim": 0.8871726882376378,
+          "psnrDb": 31.120473889307565
+        }
+      }
+    },
+    {
+      "id": "dogs-lawn",
+      "maxWidth": 320,
+      "target": 0.98,
+      "inputBytes": 298084,
+      "sourceWidth": 1024,
+      "sourceHeight": 768,
+      "referenceAgreement": {
+        "ssim": 0.9806040016976347,
+        "psnrDb": 35.73666712796061
+      },
+      "portable": {
+        "ok": true,
+        "quality": 80,
+        "reportedSsim": 0.9820996992621245,
+        "width": 320,
+        "height": 240,
+        "bytes": 19804,
+        "sha256": "95efa9601c3eb753f62c217d764b0856bd8ec1200a79eae527e25fc5351df552",
+        "againstPortableReference": {
+          "ssim": 0.9578386995738106,
+          "psnrDb": 33.84372509703367
+        },
+        "againstSharpReference": {
+          "ssim": 0.9420596922927335,
+          "psnrDb": 32.067723473736876
+        }
+      },
+      "sharp": {
+        "ok": true,
+        "quality": 80,
+        "reportedSsim": 0.980241491518819,
+        "width": 320,
+        "height": 240,
+        "bytes": 17816,
+        "sha256": "45e385793360dae515605c6dee3edf17728053a35bc8aac722b58f763a824380",
+        "againstPortableReference": {
+          "ssim": 0.9282051588055558,
+          "psnrDb": 31.438990005085557
+        },
+        "againstSharpReference": {
+          "ssim": 0.9489560316156972,
+          "psnrDb": 33.50130615699618
+        }
+      }
+    },
+    {
+      "id": "city-night",
+      "maxWidth": null,
+      "target": 0.95,
+      "inputBytes": 116654,
+      "sourceWidth": 640,
+      "sourceHeight": 480,
+      "referenceAgreement": {
+        "ssim": 1,
+        "psnrDb": null
+      },
+      "portable": {
+        "ok": true,
+        "quality": 50,
+        "reportedSsim": 0.9911456644416387,
+        "width": 640,
+        "height": 480,
+        "bytes": 29386,
+        "sha256": "c8aeff2ea5721b9f3b6a2011e24494722bc0a1e399aa760e8cccd3b7b503b927",
+        "againstPortableReference": {
+          "ssim": 0.9564282287810144,
+          "psnrDb": 32.93926791689907
+        },
+        "againstSharpReference": {
+          "ssim": 0.9564282287810144,
+          "psnrDb": 32.93926791689907
+        }
+      },
+      "sharp": {
+        "ok": true,
+        "quality": 50,
+        "reportedSsim": 0.9912696013078173,
+        "width": 640,
+        "height": 480,
+        "bytes": 28380,
+        "sha256": "51feb47c0cf15d2c458db3bde224c8b8bd6ddb49fa4ef278af22e2b26d68754d",
+        "againstPortableReference": {
+          "ssim": 0.9528966381847236,
+          "psnrDb": 32.711148857259474
+        },
+        "againstSharpReference": {
+          "ssim": 0.9528966381847236,
+          "psnrDb": 32.711148857259474
+        }
+      }
+    },
+    {
+      "id": "city-night",
+      "maxWidth": null,
+      "target": 0.98,
+      "inputBytes": 116654,
+      "sourceWidth": 640,
+      "sourceHeight": 480,
+      "referenceAgreement": {
+        "ssim": 1,
+        "psnrDb": null
+      },
+      "portable": {
+        "ok": true,
+        "quality": 50,
+        "reportedSsim": 0.9911456644416387,
+        "width": 640,
+        "height": 480,
+        "bytes": 29386,
+        "sha256": "c8aeff2ea5721b9f3b6a2011e24494722bc0a1e399aa760e8cccd3b7b503b927",
+        "againstPortableReference": {
+          "ssim": 0.9564282287810144,
+          "psnrDb": 32.93926791689907
+        },
+        "againstSharpReference": {
+          "ssim": 0.9564282287810144,
+          "psnrDb": 32.93926791689907
+        }
+      },
+      "sharp": {
+        "ok": true,
+        "quality": 50,
+        "reportedSsim": 0.9912696013078173,
+        "width": 640,
+        "height": 480,
+        "bytes": 28380,
+        "sha256": "51feb47c0cf15d2c458db3bde224c8b8bd6ddb49fa4ef278af22e2b26d68754d",
+        "againstPortableReference": {
+          "ssim": 0.9528966381847236,
+          "psnrDb": 32.711148857259474
+        },
+        "againstSharpReference": {
+          "ssim": 0.9528966381847236,
+          "psnrDb": 32.711148857259474
+        }
+      }
+    },
+    {
+      "id": "city-night",
+      "maxWidth": 320,
+      "target": 0.95,
+      "inputBytes": 116654,
+      "sourceWidth": 640,
+      "sourceHeight": 480,
+      "referenceAgreement": {
+        "ssim": 0.9924069395285964,
+        "psnrDb": 36.29136163996519
+      },
+      "portable": {
+        "ok": true,
+        "quality": 50,
+        "reportedSsim": 0.9801973623354662,
+        "width": 320,
+        "height": 240,
+        "bytes": 8652,
+        "sha256": "76f7234150251fe6be9cdb6e75833a9f4ab78434a78e6f4167088e1bfd24d471",
+        "againstPortableReference": {
+          "ssim": 0.9602661532779605,
+          "psnrDb": 31.56124081780339
+        },
+        "againstSharpReference": {
+          "ssim": 0.9547497252951207,
+          "psnrDb": 30.688730414330486
+        }
+      },
+      "sharp": {
+        "ok": true,
+        "quality": 50,
+        "reportedSsim": 0.9797659576786162,
+        "width": 320,
+        "height": 240,
+        "bytes": 8016,
+        "sha256": "ccceb3ba243ba1505923fb41d0d7c37d26a1e94b91d03efdc323ed8837c9c0f4",
+        "againstPortableReference": {
+          "ssim": 0.9501526360847706,
+          "psnrDb": 30.158316399687152
+        },
+        "againstSharpReference": {
+          "ssim": 0.9565968170585125,
+          "psnrDb": 31.524118192637044
+        }
+      }
+    },
+    {
+      "id": "city-night",
+      "maxWidth": 320,
+      "target": 0.98,
+      "inputBytes": 116654,
+      "sourceWidth": 640,
+      "sourceHeight": 480,
+      "referenceAgreement": {
+        "ssim": 0.9924069395285964,
+        "psnrDb": 36.29136163996519
+      },
+      "portable": {
+        "ok": true,
+        "quality": 50,
+        "reportedSsim": 0.9801973623354662,
+        "width": 320,
+        "height": 240,
+        "bytes": 8652,
+        "sha256": "76f7234150251fe6be9cdb6e75833a9f4ab78434a78e6f4167088e1bfd24d471",
+        "againstPortableReference": {
+          "ssim": 0.9602661532779605,
+          "psnrDb": 31.56124081780339
+        },
+        "againstSharpReference": {
+          "ssim": 0.9547497252951207,
+          "psnrDb": 30.688730414330486
+        }
+      },
+      "sharp": {
+        "ok": true,
+        "quality": 60,
+        "reportedSsim": 0.9822708386499059,
+        "width": 320,
+        "height": 240,
+        "bytes": 8972,
+        "sha256": "3bf2981102c1171e80089e5e0138190725ea765e3880116d47eeebeb8c407968",
+        "againstPortableReference": {
+          "ssim": 0.9563576487098445,
+          "psnrDb": 30.627569188368206
+        },
+        "againstSharpReference": {
+          "ssim": 0.9627482248559833,
+          "psnrDb": 32.162165419973604
+        }
+      }
+    },
+    {
+      "id": "blueberries",
+      "maxWidth": null,
+      "target": 0.95,
+      "inputBytes": 100958,
+      "sourceWidth": 615,
+      "sourceHeight": 409,
+      "referenceAgreement": {
+        "ssim": 1,
+        "psnrDb": null
+      },
+      "portable": {
+        "ok": true,
+        "quality": 50,
+        "reportedSsim": 0.9904545938515716,
+        "width": 615,
+        "height": 409,
+        "bytes": 18816,
+        "sha256": "94b62be78806cbe220f8372b0f64772f61707c3d1305c0e8cde8bfc036c9dfbe",
+        "againstPortableReference": {
+          "ssim": 0.9051606917893329,
+          "psnrDb": 33.71977957752197
+        },
+        "againstSharpReference": {
+          "ssim": 0.9051606917893329,
+          "psnrDb": 33.71977957752197
+        }
+      },
+      "sharp": {
+        "ok": true,
+        "quality": 50,
+        "reportedSsim": 0.990684526261272,
+        "width": 615,
+        "height": 409,
+        "bytes": 17904,
+        "sha256": "d041e41e8661eb0bef6764f16705bd7acbde603d7eb69236895bad872eb5b562",
+        "againstPortableReference": {
+          "ssim": 0.8992495638526229,
+          "psnrDb": 33.514501772102236
+        },
+        "againstSharpReference": {
+          "ssim": 0.8992495638526229,
+          "psnrDb": 33.514501772102236
+        }
+      }
+    },
+    {
+      "id": "blueberries",
+      "maxWidth": null,
+      "target": 0.98,
+      "inputBytes": 100958,
+      "sourceWidth": 615,
+      "sourceHeight": 409,
+      "referenceAgreement": {
+        "ssim": 1,
+        "psnrDb": null
+      },
+      "portable": {
+        "ok": true,
+        "quality": 50,
+        "reportedSsim": 0.9904545938515716,
+        "width": 615,
+        "height": 409,
+        "bytes": 18816,
+        "sha256": "94b62be78806cbe220f8372b0f64772f61707c3d1305c0e8cde8bfc036c9dfbe",
+        "againstPortableReference": {
+          "ssim": 0.9051606917893329,
+          "psnrDb": 33.71977957752197
+        },
+        "againstSharpReference": {
+          "ssim": 0.9051606917893329,
+          "psnrDb": 33.71977957752197
+        }
+      },
+      "sharp": {
+        "ok": true,
+        "quality": 50,
+        "reportedSsim": 0.990684526261272,
+        "width": 615,
+        "height": 409,
+        "bytes": 17904,
+        "sha256": "d041e41e8661eb0bef6764f16705bd7acbde603d7eb69236895bad872eb5b562",
+        "againstPortableReference": {
+          "ssim": 0.8992495638526229,
+          "psnrDb": 33.514501772102236
+        },
+        "againstSharpReference": {
+          "ssim": 0.8992495638526229,
+          "psnrDb": 33.514501772102236
+        }
+      }
+    },
+    {
+      "id": "blueberries",
+      "maxWidth": 320,
+      "target": 0.95,
+      "inputBytes": 100958,
+      "sourceWidth": 615,
+      "sourceHeight": 409,
+      "referenceAgreement": {
+        "ssim": 0.9979232944878202,
+        "psnrDb": 44.98850167677534
+      },
+      "portable": {
+        "ok": true,
+        "quality": 50,
+        "reportedSsim": 0.974532912344963,
+        "width": 320,
+        "height": 213,
+        "bytes": 6964,
+        "sha256": "4a8af9d3c10951cc0785ec0a4689dcd1fd4f4093eacc9ee98a2b10065fa7da02",
+        "againstPortableReference": {
+          "ssim": 0.9153400787304313,
+          "psnrDb": 32.24426356426751
+        },
+        "againstSharpReference": {
+          "ssim": 0.9145640355519669,
+          "psnrDb": 32.16593130321683
+        }
+      },
+      "sharp": {
+        "ok": true,
+        "quality": 50,
+        "reportedSsim": 0.974221383646962,
+        "width": 320,
+        "height": 213,
+        "bytes": 6618,
+        "sha256": "bcd4024122c203b85b6d7a1f125fe73097097504392cf57e93c7072a8f983477",
+        "againstPortableReference": {
+          "ssim": 0.9123651656803101,
+          "psnrDb": 31.926587687257623
+        },
+        "againstSharpReference": {
+          "ssim": 0.913876456140613,
+          "psnrDb": 32.176503945922974
+        }
+      }
+    },
+    {
+      "id": "blueberries",
+      "maxWidth": 320,
+      "target": 0.98,
+      "inputBytes": 100958,
+      "sourceWidth": 615,
+      "sourceHeight": 409,
+      "referenceAgreement": {
+        "ssim": 0.9979232944878202,
+        "psnrDb": 44.98850167677534
+      },
+      "portable": {
+        "ok": true,
+        "quality": 70,
+        "reportedSsim": 0.9828708951501499,
+        "width": 320,
+        "height": 213,
+        "bytes": 9060,
+        "sha256": "b8e5ae9dca4ec1061e4551e5bf27ca4295aa4eb33da9d31d3092182e1a47f59a",
+        "againstPortableReference": {
+          "ssim": 0.9386157473072377,
+          "psnrDb": 33.626067197784295
+        },
+        "againstSharpReference": {
+          "ssim": 0.9376338487433654,
+          "psnrDb": 33.49803593044717
+        }
+      },
+      "sharp": {
+        "ok": true,
+        "quality": 70,
+        "reportedSsim": 0.9823585688413117,
+        "width": 320,
+        "height": 213,
+        "bytes": 8630,
+        "sha256": "e0cd72470afdade1362db7a71e08412095d56d1a635ce9c6be1d1127c4bbb7b5",
+        "againstPortableReference": {
+          "ssim": 0.9334803108082118,
+          "psnrDb": 33.13925721384059
+        },
+        "againstSharpReference": {
+          "ssim": 0.9351292538598946,
+          "psnrDb": 33.46668493882676
+        }
+      }
+    },
+    {
+      "id": "grace-hopper",
+      "maxWidth": null,
+      "target": 0.95,
+      "inputBytes": 61306,
+      "sourceWidth": 512,
+      "sourceHeight": 600,
+      "referenceAgreement": {
+        "ssim": 1,
+        "psnrDb": null
+      },
+      "portable": {
+        "ok": true,
+        "quality": 50,
+        "reportedSsim": 0.9705111922237568,
+        "width": 512,
+        "height": 600,
+        "bytes": 23376,
+        "sha256": "da280c2f2bee14893dcd14b2d3f6a022931742cdbd768ec828e3afc79f2e0597",
+        "againstPortableReference": {
+          "ssim": 0.8724862853310377,
+          "psnrDb": 33.329184358024456
+        },
+        "againstSharpReference": {
+          "ssim": 0.8724862853310377,
+          "psnrDb": 33.329184358024456
+        }
+      },
+      "sharp": {
+        "ok": true,
+        "quality": 50,
+        "reportedSsim": 0.9707639621728733,
+        "width": 512,
+        "height": 600,
+        "bytes": 22248,
+        "sha256": "89821440ccdd155fab4834fab317f73daa9eb6821db0b53834eb96ce3dcbcb21",
+        "againstPortableReference": {
+          "ssim": 0.8657755218079348,
+          "psnrDb": 33.12483799144647
+        },
+        "againstSharpReference": {
+          "ssim": 0.8657755218079348,
+          "psnrDb": 33.12483799144647
+        }
+      }
+    },
+    {
+      "id": "grace-hopper",
+      "maxWidth": null,
+      "target": 0.98,
+      "inputBytes": 61306,
+      "sourceWidth": 512,
+      "sourceHeight": 600,
+      "referenceAgreement": {
+        "ssim": 1,
+        "psnrDb": null
+      },
+      "portable": {
+        "ok": true,
+        "quality": 70,
+        "reportedSsim": 0.9819164955991715,
+        "width": 512,
+        "height": 600,
+        "bytes": 34118,
+        "sha256": "0f4786bd0481a1bb42cd80aafa5870fd71f660b74e410ca730d672fbc4c17ecb",
+        "againstPortableReference": {
+          "ssim": 0.9171221579480611,
+          "psnrDb": 34.98834666671579
+        },
+        "againstSharpReference": {
+          "ssim": 0.9171221579480611,
+          "psnrDb": 34.98834666671579
+        }
+      },
+      "sharp": {
+        "ok": true,
+        "quality": 70,
+        "reportedSsim": 0.9818473752848729,
+        "width": 512,
+        "height": 600,
+        "bytes": 32966,
+        "sha256": "a7582e008ef5c4f0edafa16a5494714b76c2d82897e75fef0e3e5d91bef58908",
+        "againstPortableReference": {
+          "ssim": 0.9130518515218375,
+          "psnrDb": 34.78012490866596
+        },
+        "againstSharpReference": {
+          "ssim": 0.9130518515218375,
+          "psnrDb": 34.78012490866596
+        }
+      }
+    },
+    {
+      "id": "grace-hopper",
+      "maxWidth": 320,
+      "target": 0.95,
+      "inputBytes": 61306,
+      "sourceWidth": 512,
+      "sourceHeight": 600,
+      "referenceAgreement": {
+        "ssim": 0.9943418272479128,
+        "psnrDb": 36.76696828488203
+      },
+      "portable": {
+        "ok": true,
+        "quality": 50,
+        "reportedSsim": 0.9567375371114503,
+        "width": 320,
+        "height": 375,
+        "bytes": 10734,
+        "sha256": "faaed57701d7c5e6f37bbcd88aa77c0a610feb73f7cd6ea9412641e6901025b6",
+        "againstPortableReference": {
+          "ssim": 0.8877619430338122,
+          "psnrDb": 32.009080067995185
+        },
+        "againstSharpReference": {
+          "ssim": 0.885553178488777,
+          "psnrDb": 31.1655588910598
+        }
+      },
+      "sharp": {
+        "ok": true,
+        "quality": 50,
+        "reportedSsim": 0.9566364837030549,
+        "width": 320,
+        "height": 375,
+        "bytes": 9670,
+        "sha256": "dcbf77e461debb882ca2cc30c0316a0943b2823bdd45bf9f69bdc0cbc2d71797",
+        "againstPortableReference": {
+          "ssim": 0.878864050685744,
+          "psnrDb": 30.70480378854633
+        },
+        "againstSharpReference": {
+          "ssim": 0.8843559044691877,
+          "psnrDb": 32.06828849629947
+        }
+      }
+    },
+    {
+      "id": "grace-hopper",
+      "maxWidth": 320,
+      "target": 0.98,
+      "inputBytes": 61306,
+      "sourceWidth": 512,
+      "sourceHeight": 600,
+      "referenceAgreement": {
+        "ssim": 0.9943418272479128,
+        "psnrDb": 36.76696828488203
+      },
+      "portable": {
+        "ok": true,
+        "quality": 90,
+        "reportedSsim": 0.9917953116275031,
+        "width": 320,
+        "height": 375,
+        "bytes": 36664,
+        "sha256": "4bd42b5cba2488e41e70679ab1683cebdd542efefe5f420d402eb6007b7a41f0",
+        "againstPortableReference": {
+          "ssim": 0.9761012987513963,
+          "psnrDb": 37.7359628867642
+        },
+        "againstSharpReference": {
+          "ssim": 0.971240214150863,
+          "psnrDb": 34.82729785797238
+        }
+      },
+      "sharp": {
+        "ok": true,
+        "quality": 90,
+        "reportedSsim": 0.9907386117192857,
+        "width": 320,
+        "height": 375,
+        "bytes": 34754,
+        "sha256": "202609f613288a03a3ae5ab6a43ed6a2fb327942496c91877fb7b08969115399",
+        "againstPortableReference": {
+          "ssim": 0.9673598579670493,
+          "psnrDb": 34.31008108937783
+        },
+        "againstSharpReference": {
+          "ssim": 0.9727365307900495,
+          "psnrDb": 38.074846109811716
+        }
+      }
+    },
+    {
+      "id": "balloons-sky",
+      "maxWidth": null,
+      "target": 0.95,
+      "inputBytes": 20284,
+      "sourceWidth": 500,
+      "sourceHeight": 333,
+      "referenceAgreement": {
+        "ssim": 1,
+        "psnrDb": null
+      },
+      "portable": {
+        "ok": true,
+        "quality": 50,
+        "reportedSsim": 0.9844804527144989,
+        "width": 500,
+        "height": 333,
+        "bytes": 6114,
+        "sha256": "f50b0c8a02f2b95873523a5e9f8dd1b7a1febefba718cc13686801dccd993d80",
+        "againstPortableReference": {
+          "ssim": 0.9651153445560596,
+          "psnrDb": 35.80769018227553
+        },
+        "againstSharpReference": {
+          "ssim": 0.9651153445560596,
+          "psnrDb": 35.80769018227553
+        }
+      },
+      "sharp": {
+        "ok": true,
+        "quality": 50,
+        "reportedSsim": 0.9865159567036348,
+        "width": 500,
+        "height": 333,
+        "bytes": 6004,
+        "sha256": "69121685ffe69aa64b22130e07a03b5760be0a440d2a29ce9c56806e3e931c5c",
+        "againstPortableReference": {
+          "ssim": 0.963909830881507,
+          "psnrDb": 35.60101786581715
+        },
+        "againstSharpReference": {
+          "ssim": 0.963909830881507,
+          "psnrDb": 35.60101786581715
+        }
+      }
+    },
+    {
+      "id": "balloons-sky",
+      "maxWidth": null,
+      "target": 0.98,
+      "inputBytes": 20284,
+      "sourceWidth": 500,
+      "sourceHeight": 333,
+      "referenceAgreement": {
+        "ssim": 1,
+        "psnrDb": null
+      },
+      "portable": {
+        "ok": true,
+        "quality": 50,
+        "reportedSsim": 0.9844804527144989,
+        "width": 500,
+        "height": 333,
+        "bytes": 6114,
+        "sha256": "f50b0c8a02f2b95873523a5e9f8dd1b7a1febefba718cc13686801dccd993d80",
+        "againstPortableReference": {
+          "ssim": 0.9651153445560596,
+          "psnrDb": 35.80769018227553
+        },
+        "againstSharpReference": {
+          "ssim": 0.9651153445560596,
+          "psnrDb": 35.80769018227553
+        }
+      },
+      "sharp": {
+        "ok": true,
+        "quality": 50,
+        "reportedSsim": 0.9865159567036348,
+        "width": 500,
+        "height": 333,
+        "bytes": 6004,
+        "sha256": "69121685ffe69aa64b22130e07a03b5760be0a440d2a29ce9c56806e3e931c5c",
+        "againstPortableReference": {
+          "ssim": 0.963909830881507,
+          "psnrDb": 35.60101786581715
+        },
+        "againstSharpReference": {
+          "ssim": 0.963909830881507,
+          "psnrDb": 35.60101786581715
+        }
+      }
+    },
+    {
+      "id": "balloons-sky",
+      "maxWidth": 320,
+      "target": 0.95,
+      "inputBytes": 20284,
+      "sourceWidth": 500,
+      "sourceHeight": 333,
+      "referenceAgreement": {
+        "ssim": 0.9958885117921101,
+        "psnrDb": 41.93102022429369
+      },
+      "portable": {
+        "ok": true,
+        "quality": 50,
+        "reportedSsim": 0.9762524429981407,
+        "width": 320,
+        "height": 213,
+        "bytes": 3438,
+        "sha256": "ff03eaeb76ca4195801c16cc54e519a3b9a06eaef37170911eada5cdba7dee63",
+        "againstPortableReference": {
+          "ssim": 0.9615005127335798,
+          "psnrDb": 33.288106053025125
+        },
+        "againstSharpReference": {
+          "ssim": 0.9615010956901556,
+          "psnrDb": 33.120307467442174
+        }
+      },
+      "sharp": {
+        "ok": true,
+        "quality": 50,
+        "reportedSsim": 0.9777180609952508,
+        "width": 320,
+        "height": 213,
+        "bytes": 3258,
+        "sha256": "bd836e6686443bd207881d168aa899f1157758b9c4b92580ae53a9378a1ebebf",
+        "againstPortableReference": {
+          "ssim": 0.9578673710513315,
+          "psnrDb": 32.730338176582165
+        },
+        "againstSharpReference": {
+          "ssim": 0.9609534557320235,
+          "psnrDb": 33.3904380996374
+        }
+      }
+    },
+    {
+      "id": "balloons-sky",
+      "maxWidth": 320,
+      "target": 0.98,
+      "inputBytes": 20284,
+      "sourceWidth": 500,
+      "sourceHeight": 333,
+      "referenceAgreement": {
+        "ssim": 0.9958885117921101,
+        "psnrDb": 41.93102022429369
+      },
+      "portable": {
+        "ok": true,
+        "quality": 70,
+        "reportedSsim": 0.9820573568082183,
+        "width": 320,
+        "height": 213,
+        "bytes": 4324,
+        "sha256": "1a908160363935f7a0f4c311dc8efff361a7f0b197b934f7d987ec620a54bb33",
+        "againstPortableReference": {
+          "ssim": 0.9693717877319169,
+          "psnrDb": 34.48485146667562
+        },
+        "againstSharpReference": {
+          "ssim": 0.969222062129454,
+          "psnrDb": 34.22293952016042
+        }
+      },
+      "sharp": {
+        "ok": true,
+        "quality": 60,
+        "reportedSsim": 0.9814584989540898,
+        "width": 320,
+        "height": 213,
+        "bytes": 3658,
+        "sha256": "a23588e8497d9e79c3c6f22a1c69629920937bd16035190882bcd97f7d4ae8a6",
+        "againstPortableReference": {
+          "ssim": 0.962347548355946,
+          "psnrDb": 33.26246217389147
+        },
+        "againstSharpReference": {
+          "ssim": 0.9654844596114242,
+          "psnrDb": 34.00254837295384
+        }
+      }
+    },
+    {
+      "id": "vulture-sky",
+      "maxWidth": null,
+      "target": 0.95,
+      "inputBytes": 15330,
+      "sourceWidth": 400,
+      "sourceHeight": 400,
+      "referenceAgreement": {
+        "ssim": 1,
+        "psnrDb": null
+      },
+      "portable": {
+        "ok": true,
+        "quality": 50,
+        "reportedSsim": 0.9852334892176214,
+        "width": 400,
+        "height": 400,
+        "bytes": 2750,
+        "sha256": "b1d5e7f7311616e19ca4deb21f6b02b25ec92b38893ffdbc1629100af1f473ec",
+        "againstPortableReference": {
+          "ssim": 0.9822445266768504,
+          "psnrDb": 39.006383113247495
+        },
+        "againstSharpReference": {
+          "ssim": 0.9822445266768504,
+          "psnrDb": 39.006383113247495
+        }
+      },
+      "sharp": {
+        "ok": true,
+        "quality": 50,
+        "reportedSsim": 0.9869028462487259,
+        "width": 400,
+        "height": 400,
+        "bytes": 2766,
+        "sha256": "93c8392a774b42c189a3ccf2d3457277c1031a5c009c75f685b103a696866d23",
+        "againstPortableReference": {
+          "ssim": 0.9817124094085058,
+          "psnrDb": 38.78232657657473
+        },
+        "againstSharpReference": {
+          "ssim": 0.9817124094085058,
+          "psnrDb": 38.78232657657473
+        }
+      }
+    },
+    {
+      "id": "vulture-sky",
+      "maxWidth": null,
+      "target": 0.98,
+      "inputBytes": 15330,
+      "sourceWidth": 400,
+      "sourceHeight": 400,
+      "referenceAgreement": {
+        "ssim": 1,
+        "psnrDb": null
+      },
+      "portable": {
+        "ok": true,
+        "quality": 50,
+        "reportedSsim": 0.9852334892176214,
+        "width": 400,
+        "height": 400,
+        "bytes": 2750,
+        "sha256": "b1d5e7f7311616e19ca4deb21f6b02b25ec92b38893ffdbc1629100af1f473ec",
+        "againstPortableReference": {
+          "ssim": 0.9822445266768504,
+          "psnrDb": 39.006383113247495
+        },
+        "againstSharpReference": {
+          "ssim": 0.9822445266768504,
+          "psnrDb": 39.006383113247495
+        }
+      },
+      "sharp": {
+        "ok": true,
+        "quality": 50,
+        "reportedSsim": 0.9869028462487259,
+        "width": 400,
+        "height": 400,
+        "bytes": 2766,
+        "sha256": "93c8392a774b42c189a3ccf2d3457277c1031a5c009c75f685b103a696866d23",
+        "againstPortableReference": {
+          "ssim": 0.9817124094085058,
+          "psnrDb": 38.78232657657473
+        },
+        "againstSharpReference": {
+          "ssim": 0.9817124094085058,
+          "psnrDb": 38.78232657657473
+        }
+      }
+    },
+    {
+      "id": "vulture-sky",
+      "maxWidth": 320,
+      "target": 0.95,
+      "inputBytes": 15330,
+      "sourceWidth": 400,
+      "sourceHeight": 400,
+      "referenceAgreement": {
+        "ssim": 0.9967352896091284,
+        "psnrDb": 47.39105588693555
+      },
+      "portable": {
+        "ok": true,
+        "quality": 50,
+        "reportedSsim": 0.9833858450285251,
+        "width": 320,
+        "height": 320,
+        "bytes": 2008,
+        "sha256": "cf8852607d5e24aecb18df0d99d3c71bf0f45c1bd78d18e35403e12cc53b08ac",
+        "againstPortableReference": {
+          "ssim": 0.9808688680713592,
+          "psnrDb": 38.254337313718516
+        },
+        "againstSharpReference": {
+          "ssim": 0.9811337671044561,
+          "psnrDb": 38.115700280428186
+        }
+      },
+      "sharp": {
+        "ok": true,
+        "quality": 50,
+        "reportedSsim": 0.9844744599560027,
+        "width": 320,
+        "height": 320,
+        "bytes": 1982,
+        "sha256": "2c8ad2d0489cc43cc7862bbc46e2fc6a6797b6f0b123fddd1f3ed2234bd93d38",
+        "againstPortableReference": {
+          "ssim": 0.9797390699650775,
+          "psnrDb": 37.535038782794786
+        },
+        "againstSharpReference": {
+          "ssim": 0.9808827294962867,
+          "psnrDb": 38.05514682495867
+        }
+      }
+    },
+    {
+      "id": "vulture-sky",
+      "maxWidth": 320,
+      "target": 0.98,
+      "inputBytes": 15330,
+      "sourceWidth": 400,
+      "sourceHeight": 400,
+      "referenceAgreement": {
+        "ssim": 0.9967352896091284,
+        "psnrDb": 47.39105588693555
+      },
+      "portable": {
+        "ok": true,
+        "quality": 50,
+        "reportedSsim": 0.9833858450285251,
+        "width": 320,
+        "height": 320,
+        "bytes": 2008,
+        "sha256": "cf8852607d5e24aecb18df0d99d3c71bf0f45c1bd78d18e35403e12cc53b08ac",
+        "againstPortableReference": {
+          "ssim": 0.9808688680713592,
+          "psnrDb": 38.254337313718516
+        },
+        "againstSharpReference": {
+          "ssim": 0.9811337671044561,
+          "psnrDb": 38.115700280428186
+        }
+      },
+      "sharp": {
+        "ok": true,
+        "quality": 50,
+        "reportedSsim": 0.9844744599560027,
+        "width": 320,
+        "height": 320,
+        "bytes": 1982,
+        "sha256": "2c8ad2d0489cc43cc7862bbc46e2fc6a6797b6f0b123fddd1f3ed2234bd93d38",
+        "againstPortableReference": {
+          "ssim": 0.9797390699650775,
+          "psnrDb": 37.535038782794786
+        },
+        "againstSharpReference": {
+          "ssim": 0.9808827294962867,
+          "psnrDb": 38.05514682495867
+        }
+      }
+    },
+    {
+      "id": "rhino-water",
+      "maxWidth": null,
+      "target": 0.95,
+      "inputBytes": 31802,
+      "sourceWidth": 300,
+      "sourceHeight": 227,
+      "referenceAgreement": {
+        "ssim": 1,
+        "psnrDb": null
+      },
+      "portable": {
+        "ok": true,
+        "quality": 50,
+        "reportedSsim": 0.9682640788300461,
+        "width": 300,
+        "height": 227,
+        "bytes": 14670,
+        "sha256": "6d9df87668c56bfa8effd5fd452decaf3042cf49cc7a01b3129541ae1c9512db",
+        "againstPortableReference": {
+          "ssim": 0.9323007552408871,
+          "psnrDb": 28.972590893362838
+        },
+        "againstSharpReference": {
+          "ssim": 0.9323007552408871,
+          "psnrDb": 28.972590893362838
+        }
+      },
+      "sharp": {
+        "ok": true,
+        "quality": 50,
+        "reportedSsim": 0.9665487035400927,
+        "width": 300,
+        "height": 227,
+        "bytes": 14042,
+        "sha256": "5260dda49526bed3f49b6c89881ea434a1882855f21874a692e2508cf32cfc80",
+        "againstPortableReference": {
+          "ssim": 0.9231740914361632,
+          "psnrDb": 28.769222889110896
+        },
+        "againstSharpReference": {
+          "ssim": 0.9231740914361632,
+          "psnrDb": 28.769222889110896
+        }
+      }
+    },
+    {
+      "id": "rhino-water",
+      "maxWidth": null,
+      "target": 0.98,
+      "inputBytes": 31802,
+      "sourceWidth": 300,
+      "sourceHeight": 227,
+      "referenceAgreement": {
+        "ssim": 1,
+        "psnrDb": null
+      },
+      "portable": {
+        "ok": true,
+        "quality": 70,
+        "reportedSsim": 0.9805977039730992,
+        "width": 300,
+        "height": 227,
+        "bytes": 18350,
+        "sha256": "47599c675cef484cd85494ff8506a05ac752211fa758c3cce290e6f66a86059d",
+        "againstPortableReference": {
+          "ssim": 0.9579172553801293,
+          "psnrDb": 30.314855553291302
+        },
+        "againstSharpReference": {
+          "ssim": 0.9579172553801293,
+          "psnrDb": 30.314855553291302
+        }
+      },
+      "sharp": {
+        "ok": true,
+        "quality": 70,
+        "reportedSsim": 0.9802570894198784,
+        "width": 300,
+        "height": 227,
+        "bytes": 17864,
+        "sha256": "fe513094e7c1636ed88b7e83379feb2201226f78c8c425e5824a8806723fc68f",
+        "againstPortableReference": {
+          "ssim": 0.9537778549733897,
+          "psnrDb": 30.192433621501248
+        },
+        "againstSharpReference": {
+          "ssim": 0.9537778549733897,
+          "psnrDb": 30.192433621501248
+        }
+      }
+    },
+    {
+      "id": "rose",
+      "maxWidth": null,
+      "target": 0.95,
+      "inputBytes": 5770,
+      "sourceWidth": 227,
+      "sourceHeight": 149,
+      "referenceAgreement": {
+        "ssim": 1,
+        "psnrDb": null
+      },
+      "portable": {
+        "ok": true,
+        "quality": 50,
+        "reportedSsim": 0.9595396423693463,
+        "width": 227,
+        "height": 149,
+        "bytes": 2568,
+        "sha256": "b058dcb798b94c6507e3dc0e4b329b25e20c3d643eca51925301242bb8b4e6d0",
+        "againstPortableReference": {
+          "ssim": 0.9456052741311644,
+          "psnrDb": 33.90235464251999
+        },
+        "againstSharpReference": {
+          "ssim": 0.9456052741311644,
+          "psnrDb": 33.90235464251999
+        }
+      },
+      "sharp": {
+        "ok": true,
+        "quality": 50,
+        "reportedSsim": 0.9595621885183073,
+        "width": 227,
+        "height": 149,
+        "bytes": 2534,
+        "sha256": "80eba801529750228739d3a2db4869d45a66b15ef88d0563a0b7ee0e92e201e9",
+        "againstPortableReference": {
+          "ssim": 0.9446327926367634,
+          "psnrDb": 33.892848054927555
+        },
+        "againstSharpReference": {
+          "ssim": 0.9446327926367634,
+          "psnrDb": 33.892848054927555
+        }
+      }
+    },
+    {
+      "id": "rose",
+      "maxWidth": null,
+      "target": 0.98,
+      "inputBytes": 5770,
+      "sourceWidth": 227,
+      "sourceHeight": 149,
+      "referenceAgreement": {
+        "ssim": 1,
+        "psnrDb": null
+      },
+      "portable": {
+        "ok": true,
+        "quality": 90,
+        "reportedSsim": 0.9908835165882752,
+        "width": 227,
+        "height": 149,
+        "bytes": 6414,
+        "sha256": "aa81d091214c2e77f602d6694f3d4b2904d519f2c2b2dc3a4480e73bfb1e47c3",
+        "againstPortableReference": {
+          "ssim": 0.9869882282954157,
+          "psnrDb": 40.330783623260665
+        },
+        "againstSharpReference": {
+          "ssim": 0.9869882282954157,
+          "psnrDb": 40.330783623260665
+        }
+      },
+      "sharp": {
+        "ok": true,
+        "quality": 90,
+        "reportedSsim": 0.9905150217674779,
+        "width": 227,
+        "height": 149,
+        "bytes": 6336,
+        "sha256": "a56537917574c018a5ffbe557eaa9272c4052af3199ba1be91ac5e017bd6cc03",
+        "againstPortableReference": {
+          "ssim": 0.9862243033978327,
+          "psnrDb": 40.225987395590494
+        },
+        "againstSharpReference": {
+          "ssim": 0.9862243033978327,
+          "psnrDb": 40.225987395590494
+        }
+      }
+    }
+  ],
+  "timings": [
+    {
+      "id": "dogs-lawn",
+      "maxWidth": null,
+      "newWorker": {
+        "medianMs": 1334.699999999255,
+        "minMs": 1329.2999999998137,
+        "maxMs": 1346.9000000003725,
+        "runs": 3
+      },
+      "reusedWorker": {
+        "medianMs": 1093,
+        "minMs": 1085,
+        "maxMs": 1096.4000000003725,
+        "runs": 3
+      },
+      "sharp": {
+        "medianMs": 913.6751220000006,
+        "minMs": 899.5491089999996,
+        "maxMs": 932.3712020000003,
+        "runs": 3
+      }
+    },
+    {
+      "id": "dogs-lawn",
+      "maxWidth": 320,
+      "newWorker": {
+        "medianMs": 393,
+        "minMs": 391.29999999981374,
+        "maxMs": 408.40000000037253,
+        "runs": 3
+      },
+      "reusedWorker": {
+        "medianMs": 295.70000000018626,
+        "minMs": 290.90000000037253,
+        "maxMs": 300,
+        "runs": 3
+      },
+      "sharp": {
+        "medianMs": 191.2897499999999,
+        "minMs": 189.0284849999989,
+        "maxMs": 192.59813600000052,
+        "runs": 3
+      }
+    },
+    {
+      "id": "city-night",
+      "maxWidth": null,
+      "newWorker": {
+        "medianMs": 546.3999999994412,
+        "minMs": 538.9000000003725,
+        "maxMs": 552.5,
+        "runs": 3
+      },
+      "reusedWorker": {
+        "medianMs": 479.70000000018626,
+        "minMs": 446.40000000037253,
+        "maxMs": 491.19999999925494,
+        "runs": 3
+      },
+      "sharp": {
+        "medianMs": 362.8156940000008,
+        "minMs": 360.85346800000116,
+        "maxMs": 384.6110789999984,
+        "runs": 3
+      }
+    },
+    {
+      "id": "city-night",
+      "maxWidth": 320,
+      "newWorker": {
+        "medianMs": 363.5,
+        "minMs": 363.29999999981374,
+        "maxMs": 366,
+        "runs": 3
+      },
+      "reusedWorker": {
+        "medianMs": 260.5,
+        "minMs": 258.29999999981374,
+        "maxMs": 265.20000000018626,
+        "runs": 3
+      },
+      "sharp": {
+        "medianMs": 174.90102299999853,
+        "minMs": 170.95966300000146,
+        "maxMs": 177.4022760000007,
+        "runs": 3
+      }
+    },
+    {
+      "id": "blueberries",
+      "maxWidth": null,
+      "newWorker": {
+        "medianMs": 491.90000000037253,
+        "minMs": 482.79999999981374,
+        "maxMs": 500.3999999994412,
+        "runs": 3
+      },
+      "reusedWorker": {
+        "medianMs": 417.5,
+        "minMs": 404.1000000005588,
+        "maxMs": 419.59999999962747,
+        "runs": 3
+      },
+      "sharp": {
+        "medianMs": 306.5473320000019,
+        "minMs": 295.82679699999426,
+        "maxMs": 307.3502510000035,
+        "runs": 3
+      }
+    },
+    {
+      "id": "blueberries",
+      "maxWidth": 320,
+      "newWorker": {
+        "medianMs": 327.8999999994412,
+        "minMs": 327.70000000018626,
+        "maxMs": 330.5,
+        "runs": 3
+      },
+      "reusedWorker": {
+        "medianMs": 237.09999999962747,
+        "minMs": 236.1000000005588,
+        "maxMs": 244.5,
+        "runs": 3
+      },
+      "sharp": {
+        "medianMs": 163.6341040000043,
+        "minMs": 161.72463699999935,
+        "maxMs": 179.90393499999482,
+        "runs": 3
+      }
+    },
+    {
+      "id": "grace-hopper",
+      "maxWidth": null,
+      "newWorker": {
+        "medianMs": 670.5999999996275,
+        "minMs": 627.7999999998137,
+        "maxMs": 676.2000000001863,
+        "runs": 3
+      },
+      "reusedWorker": {
+        "medianMs": 553.3999999994412,
+        "minMs": 545.5,
+        "maxMs": 556.4000000003725,
+        "runs": 3
+      },
+      "sharp": {
+        "medianMs": 400.37563599999703,
+        "minMs": 396.6885340000008,
+        "maxMs": 425.04563600000256,
+        "runs": 3
+      }
+    },
+    {
+      "id": "grace-hopper",
+      "maxWidth": 320,
+      "newWorker": {
+        "medianMs": 475.30000000074506,
+        "minMs": 472.69999999925494,
+        "maxMs": 488.29999999981374,
+        "runs": 3
+      },
+      "reusedWorker": {
+        "medianMs": 369.40000000037253,
+        "minMs": 368.20000000018626,
+        "maxMs": 374.3999999994412,
+        "runs": 3
+      },
+      "sharp": {
+        "medianMs": 248.0408979999993,
+        "minMs": 247.81388400000287,
+        "maxMs": 248.5408810000008,
+        "runs": 3
+      }
+    },
+    {
+      "id": "balloons-sky",
+      "maxWidth": null,
+      "newWorker": {
+        "medianMs": 387.3999999994412,
+        "minMs": 381.20000000018626,
+        "maxMs": 395.29999999981374,
+        "runs": 3
+      },
+      "reusedWorker": {
+        "medianMs": 288,
+        "minMs": 288,
+        "maxMs": 292.20000000018626,
+        "runs": 3
+      },
+      "sharp": {
+        "medianMs": 211.96075800000108,
+        "minMs": 210.63737499999843,
+        "maxMs": 213.2753739999971,
+        "runs": 3
+      }
+    },
+    {
+      "id": "balloons-sky",
+      "maxWidth": 320,
+      "newWorker": {
+        "medianMs": 334.6000000005588,
+        "minMs": 323.90000000037253,
+        "maxMs": 337.79999999981374,
+        "runs": 3
+      },
+      "reusedWorker": {
+        "medianMs": 231.09999999962747,
+        "minMs": 223.6000000005588,
+        "maxMs": 238.59999999962747,
+        "runs": 3
+      },
+      "sharp": {
+        "medianMs": 151.02842000000237,
+        "minMs": 147.72142500000336,
+        "maxMs": 173.27762500000244,
+        "runs": 3
+      }
+    },
+    {
+      "id": "vulture-sky",
+      "maxWidth": null,
+      "newWorker": {
+        "medianMs": 447.8999999994412,
+        "minMs": 440.40000000037253,
+        "maxMs": 457.09999999962747,
+        "runs": 3
+      },
+      "reusedWorker": {
+        "medianMs": 343.09999999962747,
+        "minMs": 340.90000000037253,
+        "maxMs": 346.40000000037253,
+        "runs": 3
+      },
+      "sharp": {
+        "medianMs": 245.1640849999967,
+        "minMs": 239.49707399999897,
+        "maxMs": 247.45398700000078,
+        "runs": 3
+      }
+    },
+    {
+      "id": "vulture-sky",
+      "maxWidth": 320,
+      "newWorker": {
+        "medianMs": 471.5,
+        "minMs": 463,
+        "maxMs": 487.3999999994412,
+        "runs": 3
+      },
+      "reusedWorker": {
+        "medianMs": 332.29999999981374,
+        "minMs": 328.5,
+        "maxMs": 335,
+        "runs": 3
+      },
+      "sharp": {
+        "medianMs": 231.94258000000264,
+        "minMs": 201.77800999999454,
+        "maxMs": 241.03077099999064,
+        "runs": 3
+      }
+    },
+    {
+      "id": "rhino-water",
+      "maxWidth": null,
+      "newWorker": {
+        "medianMs": 358.79999999981374,
+        "minMs": 351.90000000037253,
+        "maxMs": 365.8999999994412,
+        "runs": 3
+      },
+      "reusedWorker": {
+        "medianMs": 253.6000000005588,
+        "minMs": 251.79999999981374,
+        "maxMs": 256.5,
+        "runs": 3
+      },
+      "sharp": {
+        "medianMs": 192.78784099999757,
+        "minMs": 191.52923400000145,
+        "maxMs": 193.43862799998897,
+        "runs": 3
+      }
+    },
+    {
+      "id": "rose",
+      "maxWidth": null,
+      "newWorker": {
+        "medianMs": 161.09999999962747,
+        "minMs": 156.8999999994412,
+        "maxMs": 164.79999999981374,
+        "runs": 3
+      },
+      "reusedWorker": {
+        "medianMs": 74.8999999994412,
+        "minMs": 72.09999999962747,
+        "maxMs": 74.90000000037253,
+        "runs": 3
+      },
+      "sharp": {
+        "medianMs": 97.08678499999223,
+        "minMs": 96.7710020000086,
+        "maxMs": 101.19733399999677,
+        "runs": 3
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "id": "larch-exif",
+      "content": "Baseline photo with EXIF, 960x640",
+      "inputBytes": 364007,
+      "code": "UNSUPPORTED_JPEG_METADATA",
+      "message": "APP1/EXIF metadata is rejected in this PoC",
+      "sharpDecodes": true
+    },
+    {
+      "id": "rocket-icc",
+      "content": "Baseline photo with an ICC profile, 640x427",
+      "inputBytes": 112525,
+      "code": "UNSUPPORTED_JPEG_METADATA",
+      "message": "APP2/ICC profile metadata is rejected in this PoC",
+      "sharpDecodes": true
+    },
+    {
+      "id": "cmyk-exif",
+      "content": "CMYK sample; its EXIF segment comes first, so metadata is the reported reason, 100x100",
+      "inputBytes": 29364,
+      "code": "UNSUPPORTED_JPEG_METADATA",
+      "message": "APP1/EXIF metadata is rejected in this PoC",
+      "sharpDecodes": true
+    },
+    {
+      "id": "jungle-progressive",
+      "content": "Progressive photo, 1024x768",
+      "inputBytes": 190607,
+      "code": "UNSUPPORTED_JPEG_ENCODING",
+      "message": "Unsupported JPEG SOF marker 0xc2 (only baseline SOF0 is supported)",
+      "sharpDecodes": true
+    },
+    {
+      "id": "hopper-gray",
+      "content": "Grayscale portrait, 128x128",
+      "inputBytes": 5353,
+      "code": "UNSUPPORTED_JPEG_COLOR",
+      "message": "Unsupported component count 1 (expected 3-component JPEG, CMYK/grayscale rejected)",
+      "sharpDecodes": true
+    },
+    {
+      "id": "retina-large",
+      "content": "Baseline photo above the 1 MP cap, 1411x1411",
+      "inputBytes": 269564,
+      "code": "OVERSIZED_JPEG",
+      "message": "JPEG dimensions 1411x1411 (1990921 px) exceed cap",
+      "sharpDecodes": true
+    },
+    {
+      "id": "truncated",
+      "content": "File cut off inside its headers, 400 bytes",
+      "inputBytes": 400,
+      "code": "MALFORMED_JPEG",
+      "message": "Invalid marker length 31 at offset 395",
+      "sharpDecodes": false
+    }
+  ]
+}
