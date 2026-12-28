@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "commonjs",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": false,
+    "types": ["node"],
+    // Resolves through the root package.json "types" field, so run `npm run build` first.
+    // packed.test.cjs drops this mapping to resolve the installed tarball instead.
+    "paths": { "image-optimizer-ssim": ["../.."] }
+  },
+  "files": [".consumer/contract.ts"]
+}
