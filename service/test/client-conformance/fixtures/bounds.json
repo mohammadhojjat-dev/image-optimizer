@@ -1,0 +1,79 @@
+[
+  {
+    "id": "body-chunked",
+    "title": "Accepts a chunked body without Content-Length",
+    "request": { "operation": "optimize" },
+    "response": { "status": 200, "item": { "base": "w32" }, "delivery": "chunked" },
+    "expect": { "outcome": "accepted" }
+  },
+  {
+    "id": "body-at-limit",
+    "title": "Accepts a body of exactly 32 MiB",
+    "request": { "operation": "optimize" },
+    "response": { "status": 200, "item": { "base": "w32" }, "padTo": 33554432 },
+    "expect": { "outcome": "accepted" }
+  },
+  {
+    "id": "body-one-byte-over",
+    "title": "Rejects a chunked body one byte over 32 MiB",
+    "request": { "operation": "optimize" },
+    "response": { "status": 200, "item": { "base": "w32" }, "delivery": "chunked", "padTo": 33554433 },
+    "expect": { "outcome": "rejected", "reason": "body-limit" }
+  },
+  {
+    "id": "body-declared-over-limit",
+    "title": "Rejects an oversized Content-Length without waiting for the body",
+    "request": { "operation": "optimize" },
+    "response": { "status": 200, "item": { "base": "w32" }, "delivery": "oversized-length" },
+    "expect": { "outcome": "rejected", "reason": "body-limit" }
+  },
+  {
+    "id": "body-endless",
+    "title": "Hangs up on an endless body",
+    "request": { "operation": "optimize" },
+    "response": { "status": 200, "item": { "base": "w32" }, "delivery": "endless" },
+    "expect": { "outcome": "rejected", "reason": "body-limit" }
+  },
+  {
+    "id": "body-endless-error",
+    "title": "Hangs up on an endless error body",
+    "request": { "operation": "optimize" },
+    "response": { "status": 500, "json": {}, "delivery": "endless" },
+    "expect": { "outcome": "rejected", "reason": ["body-limit", "http-error"] }
+  },
+  {
+    "id": "body-truncated",
+    "title": "Rejects a body that ends before Content-Length",
+    "request": { "operation": "optimize" },
+    "response": { "status": 200, "item": { "base": "w32" }, "delivery": "truncated" },
+    "expect": { "outcome": "rejected", "reason": "truncated-body" }
+  },
+  {
+    "id": "body-stalled",
+    "title": "Gives up on a silent body after its own timeout",
+    "request": { "operation": "optimize", "timeoutMs": 1500 },
+    "response": { "status": 200, "item": { "base": "w32" }, "delivery": "stalled" },
+    "expect": { "outcome": "rejected", "reason": "timeout" }
+  },
+  {
+    "id": "error-empty-body",
+    "title": "Reports the status of an error with an empty body",
+    "request": { "operation": "optimize" },
+    "response": { "status": 413, "text": "" },
+    "expect": { "outcome": "rejected", "reason": "http-error" }
+  },
+  {
+    "id": "error-empty-object",
+    "title": "Reports the status of an error reduced to {}",
+    "request": { "operation": "optimize" },
+    "response": { "status": 413, "json": {} },
+    "expect": { "outcome": "rejected", "reason": "http-error" }
+  },
+  {
+    "id": "error-without-message",
+    "title": "Reports the status of an error reduced to its code",
+    "request": { "operation": "optimize" },
+    "response": { "status": 413, "json": { "error": { "code": "LIMIT_EXCEEDED" } } },
+    "expect": { "outcome": "rejected", "reason": "http-error" }
+  }
+]

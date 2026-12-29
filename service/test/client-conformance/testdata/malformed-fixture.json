@@ -1,0 +1,9 @@
+[
+  {
+    "id": "external-redirect",
+    "title": "Intentionally malformed: fixtures must not be able to name a redirect target",
+    "request": { "operation": "optimize" },
+    "response": { "status": 302, "redirect": "https://example.com/", "item": { "base": "w32" } },
+    "expect": { "outcome": "rejected", "reason": "redirect" }
+  }
+]

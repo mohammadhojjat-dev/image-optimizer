@@ -1,0 +1,107 @@
+[
+  {
+    "id": "json-syntax-error",
+    "title": "Rejects a 200 response that is not JSON",
+    "request": { "operation": "optimize" },
+    "response": { "status": 200, "text": "{\"dataBase64\":" },
+    "expect": { "outcome": "rejected", "reason": "invalid-json" }
+  },
+  {
+    "id": "json-nan-literal",
+    "title": "Rejects NaN, which is not JSON (RFC 8259)",
+    "request": { "operation": "optimize" },
+    "response": { "status": 200, "text": "{\"format\":\"webp\",\"width\":1,\"height\":1,\"quality\":70,\"lossless\":false,\"originalSize\":446,\"optimizedSize\":4,\"bytesSaved\":442,\"compressionPercentage\":99.1,\"compressionRatio\":0.009,\"inputFormat\":\"png\",\"ssim\":0.99,\"actualSsim\":0.99,\"measurementWidth\":1,\"measurementHeight\":1,\"targetSsim\":0.98,\"thresholdMet\":true,\"sizeTargetMet\":true,\"dataBase64\":\"UklGRg==\",\"durationMs\":NaN,\"evaluations\":1}" },
+    "expect": { "outcome": "rejected", "reason": "invalid-json" }
+  },
+  {
+    "id": "json-array-body",
+    "title": "Rejects a top-level array",
+    "request": { "operation": "optimize" },
+    "response": { "status": 200, "json": [] },
+    "expect": { "outcome": "rejected", "reason": "invalid-shape" }
+  },
+  {
+    "id": "variants-missing-list",
+    "title": "Rejects a variants response without a variants list",
+    "request": { "operation": "variants", "widths": [32] },
+    "response": { "status": 200, "json": {} },
+    "expect": { "outcome": "rejected", "reason": "invalid-shape" }
+  },
+  {
+    "id": "variants-list-is-object",
+    "title": "Rejects a variants list that is an object",
+    "request": { "operation": "variants", "widths": [32] },
+    "response": { "status": 200, "json": { "variants": {} } },
+    "expect": { "outcome": "rejected", "reason": "invalid-shape" }
+  },
+  {
+    "id": "variants-null-item",
+    "title": "Rejects a null variant",
+    "request": { "operation": "variants", "widths": [32] },
+    "response": { "status": 200, "json": { "variants": [null] } },
+    "expect": { "outcome": "rejected", "reason": "invalid-shape" }
+  },
+  {
+    "id": "variants-one-bad-item",
+    "title": "Rejects the whole response when only a later variant is malformed",
+    "request": { "operation": "variants", "widths": [16, 32] },
+    "response": { "status": 200, "variants": [{ "base": "w16", "set": { "requestedWidth": 16 } }, { "base": "w32", "set": { "requestedWidth": 32, "dataBase64": "UklG*Rg=" } }] },
+    "expect": { "outcome": "rejected", "reason": "invalid-base64" }
+  },
+  {
+    "id": "base64-missing",
+    "title": "Rejects a response without dataBase64",
+    "request": { "operation": "optimize" },
+    "response": { "status": 200, "item": { "base": "w32", "unset": ["dataBase64"] } },
+    "expect": { "outcome": "rejected", "reason": "invalid-base64" }
+  },
+  {
+    "id": "base64-empty",
+    "title": "Rejects empty image data",
+    "request": { "operation": "optimize" },
+    "response": { "status": 200, "item": { "base": "w32", "set": { "dataBase64": "" } } },
+    "expect": { "outcome": "rejected", "reason": "invalid-base64" }
+  },
+  {
+    "id": "base64-not-a-string",
+    "title": "Rejects a numeric dataBase64",
+    "request": { "operation": "optimize" },
+    "response": { "status": 200, "item": { "base": "w32", "set": { "dataBase64": 1234 } } },
+    "expect": { "outcome": "rejected", "reason": "invalid-base64" }
+  },
+  {
+    "id": "base64-url-alphabet",
+    "title": "Rejects the URL-safe alphabet",
+    "request": { "operation": "optimize" },
+    "response": { "status": 200, "item": { "base": "w32", "set": { "dataBase64": "UklG-_-_" } } },
+    "expect": { "outcome": "rejected", "reason": "invalid-base64" }
+  },
+  {
+    "id": "base64-line-breaks",
+    "title": "Rejects embedded line breaks even when the length is a multiple of four",
+    "request": { "operation": "optimize" },
+    "response": { "status": 200, "item": { "base": "w32", "set": { "dataBase64": "UklG\r\n\r\nUklG" } } },
+    "expect": { "outcome": "rejected", "reason": "invalid-base64" }
+  },
+  {
+    "id": "base64-unpadded",
+    "title": "Rejects missing padding",
+    "request": { "operation": "optimize" },
+    "response": { "status": 200, "item": { "base": "w32", "set": { "dataBase64": "UklGRg" } } },
+    "expect": { "outcome": "rejected", "reason": "invalid-base64" }
+  },
+  {
+    "id": "base64-data-uri",
+    "title": "Rejects a data: URI",
+    "request": { "operation": "optimize" },
+    "response": { "status": 200, "item": { "base": "w32", "set": { "dataBase64": "data:image/webp;base64,UklGRg==" } } },
+    "expect": { "outcome": "rejected", "reason": "invalid-base64" }
+  },
+  {
+    "id": "base64-noncanonical",
+    "title": "Rejects non-zero trailing bits (UklGRh== decodes to the same bytes as UklGRg==)",
+    "request": { "operation": "optimize" },
+    "response": { "status": 200, "item": { "base": "w32", "set": { "dataBase64": "UklGRh==" } } },
+    "expect": { "outcome": "rejected", "reason": "invalid-base64" }
+  }
+]
