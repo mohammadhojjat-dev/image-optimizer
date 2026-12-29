@@ -1,0 +1,16 @@
+[
+  {
+    "id": "line-breaks-accepted",
+    "title": "Intentionally wrong: well-formed, but expects clients to accept malformed base64",
+    "request": { "operation": "optimize" },
+    "response": { "status": 200, "item": { "base": "w32", "set": { "dataBase64": "UklG\r\n\r\nUklG" } } },
+    "expect": { "outcome": "accepted" }
+  },
+  {
+    "id": "width-wrong-reason",
+    "title": "Intentionally wrong: clients reject this, but for its width and not for its base64",
+    "request": { "operation": "optimize" },
+    "response": { "status": 200, "item": { "base": "w32", "set": { "width": 0 } } },
+    "expect": { "outcome": "rejected", "reason": "invalid-base64" }
+  }
+]

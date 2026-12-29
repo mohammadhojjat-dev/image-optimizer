@@ -1,0 +1,58 @@
+[
+  {
+    "id": "optimize-full-metadata",
+    "title": "Accepts a complete optimize response",
+    "request": { "operation": "optimize", "options": { "format": "webp", "width": 32, "minSsim": 0.9 } },
+    "response": { "status": 200, "item": { "base": "w32" } },
+    "expect": { "outcome": "accepted" }
+  },
+  {
+    "id": "optimize-without-options",
+    "title": "Accepts a response when the caller passes no options",
+    "request": { "operation": "optimize" },
+    "response": { "status": 200, "item": { "base": "w64" } },
+    "expect": { "outcome": "accepted" }
+  },
+  {
+    "id": "optimize-lossless-integer-ssim",
+    "title": "Accepts SSIM serialized as the JSON integer 1",
+    "request": { "operation": "optimize", "options": { "format": "png", "width": 16 } },
+    "response": { "status": 200, "item": { "base": "png16" } },
+    "expect": { "outcome": "accepted" }
+  },
+  {
+    "id": "optimize-unknown-field",
+    "title": "Ignores response fields it does not know",
+    "request": { "operation": "optimize" },
+    "response": { "status": 200, "item": { "base": "w32", "set": { "futureField": { "nested": [1, null] } } } },
+    "expect": { "outcome": "accepted" }
+  },
+  {
+    "id": "optimize-best-effort-miss",
+    "title": "Reports missed targets honestly in best-effort mode",
+    "request": { "operation": "optimize", "options": { "format": "webp", "minSsim": 0.999, "maxOutputBytes": 100 } },
+    "response": { "status": 200, "item": { "base": "w32", "set": { "targetSsim": 0.999, "thresholdMet": false, "sizeTargetMet": false } } },
+    "expect": { "outcome": "accepted" }
+  },
+  {
+    "id": "variants-in-order",
+    "title": "Accepts variants and keeps their order, bytes and metadata paired",
+    "request": { "operation": "variants", "widths": [32, 16], "options": { "format": "webp", "minSsim": 0.9 } },
+    "response": { "status": 200, "variants": [{ "base": "w32", "set": { "requestedWidth": 32 } }, { "base": "w16", "set": { "requestedWidth": 16 } }] },
+    "expect": { "outcome": "accepted" }
+  },
+  {
+    "id": "variants-never-enlarged",
+    "title": "Accepts a width below requestedWidth, because the service never enlarges",
+    "request": { "operation": "variants", "widths": [32, 640] },
+    "response": { "status": 200, "variants": [{ "base": "w32", "set": { "requestedWidth": 32 } }, { "base": "w64", "set": { "requestedWidth": 640 } }] },
+    "expect": { "outcome": "accepted" }
+  },
+  {
+    "id": "variants-duplicate-widths",
+    "title": "Keeps both entries when a width is requested twice",
+    "request": { "operation": "variants", "widths": [32, 32] },
+    "response": { "status": 200, "variants": [{ "base": "w32", "set": { "requestedWidth": 32 } }, { "base": "w32", "set": { "requestedWidth": 32 } }] },
+    "expect": { "outcome": "accepted" }
+  }
+]

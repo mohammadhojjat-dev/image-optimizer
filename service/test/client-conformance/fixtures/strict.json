@@ -1,0 +1,72 @@
+[
+  {
+    "id": "service-422-optimize",
+    "title": "Surfaces the service's code and message when it refuses a missed target",
+    "request": { "operation": "optimize", "options": { "maxOutputBytes": 1, "onThresholdFailure": "throw" } },
+    "response": { "status": 422, "json": { "error": { "code": "THRESHOLD_NOT_MET", "message": "Output size 144 exceeds maxOutputBytes 1" } } },
+    "expect": { "outcome": "rejected", "reason": "api-error" }
+  },
+  {
+    "id": "service-422-variants",
+    "title": "Surfaces a refused target for variants",
+    "request": { "operation": "variants", "widths": [16, 32], "options": { "maxOutputBytes": 1, "onThresholdFailure": "throw" } },
+    "response": { "status": 422, "json": { "error": { "code": "THRESHOLD_NOT_MET", "message": "Output size 84 exceeds maxOutputBytes 1" } } },
+    "expect": { "outcome": "rejected", "reason": "api-error" }
+  },
+  {
+    "id": "strict-targets-met",
+    "title": "Accepts a strict response that meets every target",
+    "needs": ["strict"],
+    "request": { "operation": "optimize", "options": { "format": "webp", "minSsim": 0.9, "strict": true } },
+    "response": { "status": 200, "item": { "base": "w32" } },
+    "expect": { "outcome": "accepted" }
+  },
+  {
+    "id": "strict-false",
+    "title": "Treats strict: false as best effort",
+    "needs": ["strict"],
+    "request": { "operation": "optimize", "options": { "format": "webp", "minSsim": 0.999, "strict": false } },
+    "response": { "status": 200, "item": { "base": "w32", "set": { "targetSsim": 0.999, "thresholdMet": false } } },
+    "expect": { "outcome": "accepted" }
+  },
+  {
+    "id": "strict-threshold-miss",
+    "title": "Rejects thresholdMet: false even if the reported SSIM looks sufficient",
+    "needs": ["strict"],
+    "request": { "operation": "optimize", "options": { "minSsim": 0.9, "strict": true } },
+    "response": { "status": 200, "item": { "base": "w32", "set": { "thresholdMet": false } } },
+    "expect": { "outcome": "rejected", "reason": "strict-miss" }
+  },
+  {
+    "id": "strict-size-miss",
+    "title": "Rejects sizeTargetMet: false",
+    "needs": ["strict"],
+    "request": { "operation": "optimize", "options": { "minSsim": 0.9, "maxOutputBytes": 100, "strict": true } },
+    "response": { "status": 200, "item": { "base": "w32", "set": { "sizeTargetMet": false } } },
+    "expect": { "outcome": "rejected", "reason": "strict-miss" }
+  },
+  {
+    "id": "strict-below-requested-ssim",
+    "title": "Rejects an SSIM below the requested minimum even if the flags claim success",
+    "needs": ["strict"],
+    "request": { "operation": "optimize", "options": { "minSsim": 0.999, "strict": true } },
+    "response": { "status": 200, "item": { "base": "w32" } },
+    "expect": { "outcome": "rejected", "reason": "strict-miss" }
+  },
+  {
+    "id": "strict-below-reported-target",
+    "title": "Rejects an SSIM below the reported target even if the flags claim success",
+    "needs": ["strict"],
+    "request": { "operation": "optimize", "options": { "strict": true } },
+    "response": { "status": 200, "item": { "base": "w32", "set": { "targetSsim": 0.999 } } },
+    "expect": { "outcome": "rejected", "reason": "strict-miss" }
+  },
+  {
+    "id": "strict-variants-one-miss",
+    "title": "Rejects the whole response when one variant misses",
+    "needs": ["strict"],
+    "request": { "operation": "variants", "widths": [16, 32], "options": { "strict": true } },
+    "response": { "status": 200, "variants": [{ "base": "w16", "set": { "requestedWidth": 16 } }, { "base": "w32", "set": { "requestedWidth": 32, "thresholdMet": false } }] },
+    "expect": { "outcome": "rejected", "reason": "strict-miss" }
+  }
+]

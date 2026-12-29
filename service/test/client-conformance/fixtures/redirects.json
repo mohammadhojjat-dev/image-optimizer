@@ -1,0 +1,30 @@
+[
+  {
+    "id": "redirect-302",
+    "title": "Does not follow 302, even with a valid body",
+    "request": { "operation": "optimize" },
+    "response": { "status": 302, "redirect": true, "item": { "base": "w32" } },
+    "expect": { "outcome": "rejected", "reason": "redirect" }
+  },
+  {
+    "id": "redirect-307",
+    "title": "Does not resend the image after 307",
+    "request": { "operation": "optimize" },
+    "response": { "status": 307, "redirect": true, "item": { "base": "w32" } },
+    "expect": { "outcome": "rejected", "reason": "redirect" }
+  },
+  {
+    "id": "redirect-308",
+    "title": "Does not resend the image after 308",
+    "request": { "operation": "optimize" },
+    "response": { "status": 308, "redirect": true, "item": { "base": "w32" } },
+    "expect": { "outcome": "rejected", "reason": "redirect" }
+  },
+  {
+    "id": "redirect-307-variants",
+    "title": "Does not resend the image after 307 for variants",
+    "request": { "operation": "variants", "widths": [32] },
+    "response": { "status": 307, "redirect": true, "variants": [{ "base": "w32", "set": { "requestedWidth": 32 } }] },
+    "expect": { "outcome": "rejected", "reason": "redirect" }
+  }
+]

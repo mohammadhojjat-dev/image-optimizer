@@ -1,0 +1,100 @@
+[
+  {
+    "id": "width-zero",
+    "title": "Rejects a zero width",
+    "request": { "operation": "optimize" },
+    "response": { "status": 200, "item": { "base": "w32", "set": { "width": 0 } } },
+    "expect": { "outcome": "rejected", "reason": "invalid-metadata" }
+  },
+  {
+    "id": "width-fraction",
+    "title": "Rejects a fractional width",
+    "request": { "operation": "optimize" },
+    "response": { "status": 200, "item": { "base": "w32", "set": { "width": 32.5 } } },
+    "expect": { "outcome": "rejected", "reason": "invalid-metadata" }
+  },
+  {
+    "id": "width-string",
+    "title": "Rejects a width sent as a string",
+    "request": { "operation": "optimize" },
+    "response": { "status": 200, "item": { "base": "w32", "set": { "width": "32" } } },
+    "expect": { "outcome": "rejected", "reason": "invalid-metadata" }
+  },
+  {
+    "id": "height-boolean",
+    "title": "Rejects a boolean height",
+    "request": { "operation": "optimize" },
+    "response": { "status": 200, "item": { "base": "w32", "set": { "height": true } } },
+    "expect": { "outcome": "rejected", "reason": "invalid-metadata" }
+  },
+  {
+    "id": "requested-width-negative",
+    "title": "Rejects a negative requestedWidth",
+    "request": { "operation": "variants", "widths": [32] },
+    "response": { "status": 200, "variants": [{ "base": "w32", "set": { "requestedWidth": -32 } }] },
+    "expect": { "outcome": "rejected", "reason": "invalid-metadata" }
+  },
+  {
+    "id": "format-missing",
+    "title": "Rejects a response without a format",
+    "request": { "operation": "optimize" },
+    "response": { "status": 200, "item": { "base": "w32", "unset": ["format"] } },
+    "expect": { "outcome": "rejected", "reason": "invalid-metadata" }
+  },
+  {
+    "id": "format-path-traversal",
+    "title": "Rejects a format that is unsafe in a file name",
+    "request": { "operation": "optimize" },
+    "response": { "status": 200, "item": { "base": "w32", "set": { "format": "../webp" } } },
+    "expect": { "outcome": "rejected", "reason": "invalid-metadata" }
+  },
+  {
+    "id": "format-not-requested",
+    "title": "Rejects a valid format other than the requested one",
+    "request": { "operation": "optimize", "options": { "format": "webp" } },
+    "response": { "status": 200, "item": { "base": "png16" } },
+    "expect": { "outcome": "rejected", "reason": "format-mismatch" }
+  },
+  {
+    "id": "actual-ssim-missing",
+    "title": "Rejects a response without any measured SSIM",
+    "request": { "operation": "optimize" },
+    "response": { "status": 200, "item": { "base": "w32", "unset": ["ssim", "actualSsim"] } },
+    "expect": { "outcome": "rejected", "reason": "invalid-metadata" }
+  },
+  {
+    "id": "actual-ssim-above-one",
+    "title": "Rejects a measured SSIM above 1",
+    "request": { "operation": "optimize" },
+    "response": { "status": 200, "item": { "base": "w32", "set": { "actualSsim": 1.2 } } },
+    "expect": { "outcome": "rejected", "reason": "invalid-metadata" }
+  },
+  {
+    "id": "actual-ssim-string",
+    "title": "Rejects a measured SSIM sent as a string",
+    "request": { "operation": "optimize" },
+    "response": { "status": 200, "item": { "base": "w32", "set": { "actualSsim": "0.99" } } },
+    "expect": { "outcome": "rejected", "reason": "invalid-metadata" }
+  },
+  {
+    "id": "target-ssim-negative",
+    "title": "Rejects a negative target SSIM",
+    "request": { "operation": "optimize" },
+    "response": { "status": 200, "item": { "base": "w32", "set": { "targetSsim": -0.1 } } },
+    "expect": { "outcome": "rejected", "reason": "invalid-metadata" }
+  },
+  {
+    "id": "threshold-met-string",
+    "title": "Rejects thresholdMet sent as a string",
+    "request": { "operation": "optimize" },
+    "response": { "status": 200, "item": { "base": "w32", "set": { "thresholdMet": "true" } } },
+    "expect": { "outcome": "rejected", "reason": "invalid-metadata" }
+  },
+  {
+    "id": "size-target-met-number",
+    "title": "Rejects sizeTargetMet sent as a number",
+    "request": { "operation": "optimize" },
+    "response": { "status": 200, "item": { "base": "w32", "set": { "sizeTargetMet": 1 } } },
+    "expect": { "outcome": "rejected", "reason": "invalid-metadata" }
+  }
+]
