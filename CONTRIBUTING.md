@@ -1,71 +1,256 @@
 # Contributing
 
-Thanks for contributing to [`image-optimizer-ssim`](https://www.npmjs.com/package/image-optimizer-ssim)
-([GitHub](https://github.com/mohammadhojjat-dev/image-optimizer)). Keep changes
-focused, tested, and grounded in the existing CommonJS and TypeScript codebase.
-The previous scoped package [`@mhm-2024/image-optimizer@0.2.1`](https://www.npmjs.com/package/@mhm-2024/image-optimizer)
-remains supported as the previous stable release without the CLI (note: legacy `sharp@0.33.5` is vulnerable and not recommended for untrusted data).
+Thanks for contributing to [`image-optimizer-ssim`](https://www.npmjs.com/package/image-optimizer-ssim).
+This guide takes you from a clean checkout to a reviewable pull request.
 
-## Environment and setup
+The published npm package is the TypeScript library and CLI in [`src/`](src/).
+Everything else in the repository (the HTTP service, language clients, examples
+and browser experiment) is source-only and has its own checks.
 
-[`package.json`](package.json) (`0.4.0` candidate pending publication) sets a breaking floor of Node.js `>=20.9.0` and `sharp >=0.35.6` as a peer dependency (exact modern pin `0.35.6` in `devDependencies` for local development and tests, subject to Sharp's native platform support), while `ssim.js` `^3.5.0` is a normal runtime dependency rather than a peer dependency. See [docs/secure-sharp-migration.md](docs/secure-sharp-migration.md) for the breaking floor migration and pending CI matrix verification.
+## Quick start
 
-Install dependencies cleanly from the repository root with `npm ci`.
+You need Git, Node.js `>=20.9.0` with npm, and a platform with a
+[prebuilt Sharp binary](https://sharp.pixelplumbing.com/install). CI tests the
+package on Node 20.9.0, 22 and 24.
 
-## Scripts and checks
+Fork the repository, then from your clone:
 
-Run these commands from the repository root.
+```sh
+git switch -c my-focused-change
+npm ci
+npm run build
+npm test
+npm run test:pack
+```
 
-- `npm run build` compiles [`src/index.ts`](src/index.ts) (and the CLI entrypoint) via [`tsconfig.json`](tsconfig.json) to CommonJS and `.d.ts` declarations in `dist/`.
-- `npm test` compiles `src` and `test` via [`tsconfig.test.json`](tsconfig.test.json) to `build-test/` and runs `node --test build-test/test/index.test.js`.
-- `npm run test:pack` builds `dist/` and runs [`test/packed.sh`](test/packed.sh).
-- `npm run benchmark` compiles test sources and runs [`test/benchmark.ts`](test/benchmark.ts).
+`npm run test:pack` needs a POSIX system. **On native Windows it fails** even
+when your change is fine; run `node test/compat.cjs` instead and say so in your
+PR. See [Windows](#windows).
 
-CI runs `npm ci` followed by `npm test && npm run test:pack`. Check formatting with `git diff --check` before submitting.
+If all of these pass, your setup works. `npm ci` needs network access; the
+other three commands do not.
 
-## How `test:pack` exercises `README.md` and local packing
+### Sharp
 
-[`test/packed.sh`](test/packed.sh) verifies the packed package in an isolated temporary directory without network access (`npm_config_offline=true`). It runs `npm pack`, copies `node_modules` for offline resolution, and installs the packed `.tgz` alongside `sharp` and `ssim.js` with `--ignore-scripts --no-audit --no-fund`. It then extracts all JavaScript blocks marked `js` from [`README.md`](README.md) into `example.cjs` and verifies stdout matches `^webp 800 400 [1-9][0-9]*$`, and extracts all TypeScript blocks marked `ts` into `sizes.ts`, compiles them with `tsc --strict --module commonjs --target es2022`, and checks `optimize`, `variants`, and `OptimizerError` in Node.
+Sharp is a peer dependency (`>=0.35.6`), so applications install it themselves.
+This repository pins `0.35.6` as a dev dependency, and `npm ci` installs it.
 
-Before publishing, also verify the `image-optimizer-ssim` CLI from a locally packed tarball in a fresh consumer directory (see the local pack quickstart in [`README.md`](README.md)). If you edit [`README.md`](README.md) code examples or public exports, run `npm run test:pack` to confirm both checks still pass.
+- Keep optional dependencies enabled. Sharp's native binary is one, so
+  `npm ci --omit=optional` leaves you with a Sharp that cannot load.
+- Do not copy `node_modules` between operating systems, CPU architectures, or
+  glibc and musl Linux. Run `npm ci` again on each one.
+- To see what is loaded:
+  `node -e "const s = require('sharp'); console.log(s.versions, s.concurrency())"`
 
-## Fixtures and benchmarks
+Older Sharp versions have known vulnerabilities. See the
+[Sharp migration notes](docs/secure-sharp-migration.md).
 
-[`test/fixtures.ts`](test/fixtures.ts) generates deterministic buffers in memory with `sharp` (`photo()` for gradient-plus-noise JPEGs and `grain()` for seeded low-contrast or transparent PNGs). Avoid committing binary image assets when a synthetic fixture can reproduce the case.
+## Repository layout
 
-Running `npm run benchmark` performs one warmup and five sequential calls per method (`fixed80`, `earlyStop`, `grid`) on three 480×320 synthetic fixtures (`gradient`, `texture`, `alpha`), reporting bytes, SSIM, encode count, median CPU ms, median and p95 wall ms, and process peak RSS. For fresh-process resource probes on a 2048×2048 PNG, run `npm run benchmark -- flat [maxSsimDimension]` or `npm run benchmark -- texture [maxSsimDimension]` to print JSON with `cpuMs`, `wallMs`, and `peakRssKiB` including fixture generation.
+| Path | Contents | In the npm package |
+| --- | --- | --- |
+| [`src/index.ts`](src/index.ts) | `optimize`, `variants`, `OptimizerError` and public types | Yes, as `dist/` |
+| [`src/cli.ts`](src/cli.ts) | `image-optimizer-ssim` command | Yes, as `dist/` |
+| [`test/`](test/) | Library, CLI, packed-package and compatibility tests; benchmarks | No |
+| [`service/`](service/) | Local HTTP service, Docker image and HTTP clients | No |
+| [`examples/`](examples/) | CLI wrappers in other languages; server framework examples | No |
+| [`portable/`](portable/) | Browser WebAssembly experiment, isolated from the package | No |
+| [`skills/`](skills/) | Optional Agent Skill | No |
+| [`docs/`](docs/), [`VERIFICATION.md`](VERIFICATION.md) | Design notes, compatibility and recorded measurements | No |
 
-Benchmarks measure sequential runs on synthetic inputs and depend on hardware, Node, Sharp and libwebp versions, and `sharp.concurrency()`. They do not establish a per-process memory ceiling, wall-time guarantee, or throughput under contention. See [`VERIFICATION.md`](VERIFICATION.md) for recorded baselines.
+`dist/` and `build-test/` are generated and ignored by Git. The root, `service/`
+and `portable/` each have their own `package.json` and lockfile.
 
-## Errors, CLI contract, and regression expectations
+## Package checks
 
-Public validation and runtime failures throw `OptimizerError` with a `code` from `OptimizerErrorCode` (`INVALID_INPUT`, `INVALID_OPTIONS`, `UNSUPPORTED_FORMAT`, `LIMIT_EXCEEDED`, `THRESHOLD_NOT_MET`, `PROCESSING_FAILED`). Reject invalid inputs, options, and resource budgets before decoding when possible.
+Run these from the repository root for any change to `src/`, `test/`, the
+README or the root manifest.
 
-For the `image-optimizer-ssim` CLI:
+| Command | What it checks |
+| --- | --- |
+| `npm run build` | Compiles `src/` to CommonJS and type declarations in `dist/`. |
+| `npm test` | Compiles to `build-test/`, then runs the library tests. |
+| `node --test test/advanced-cli.test.cjs` | CLI formats, limits and errors. Uses `dist/`, so build first. |
+| `npm run test:pack` | Builds, packs and installs the tarball offline in a temporary app, then tests the API, CLI and README examples. |
 
-- Exit `0` emits single-line JSON on `stdout` (`schemaVersion: 1`, `ok: true`), including `best-effort` threshold misses (`thresholdMet: false`).
-- Exit `1` (runtime, input, limit, filesystem, or strict threshold error) and exit `2` (CLI syntax/argument error) emit single-line JSON on `stderr` (`schemaVersion: 1`, `ok: false`, `error: { code, message }`) with empty `stdout`.
-- Preserve non-blocking regular-file input checks, no-overwrite behavior, and exclusive `fs.link` publishing without an overwrite-capable `rename` fallback on Linux or filesystems lacking hard-link support.
+`npm test` does not run the CLI test file. CI runs it separately.
 
-Add regression tests in [`test/index.test.ts`](test/index.test.ts) using `node:test` and `node:assert/strict` for any bug fix or behavior change, covering happy paths, exact `OptimizerError.code` failures, CLI exit/JSON/filesystem contracts, boundary values, and SSIM or metadata invariants.
+### README examples are tests
 
-## Bug report checklist
+[`test/packed.sh`](test/packed.sh) extracts every fenced `js` and `ts` block from
+[`README.md`](README.md). The combined `js` blocks must print
+`webp 800 400 <bytes>`, and the combined `ts` blocks must compile in strict mode
+and export `makeSizes`. A new block with either tag joins those programs, so
+run `npm run test:pack` after editing README code.
 
-When opening a bug report, include the following details.
+## Checks for other areas
 
-- Node.js version, OS and architecture, `sharp.versions` (Sharp and `libwebp` versions), and `sharp.concurrency()`.
-- Repository commit or package version.
-- A minimal reproducible snippet using a synthetic `sharp({ create: ... })` or [`test/fixtures.ts`](test/fixtures.ts) buffer with the exact options passed (or the exact `image-optimizer-ssim` CLI flags and synthetic input).
-- Expected versus actual behavior, including `error.code`, `error.message`, and a stack trace if `OptimizerError` was thrown (stack traces must be redacted to remove local paths and private details).
+Run the row that matches your change. You do not need these toolchains for a
+library-only change. Unless noted, run from the repository root after `npm ci`
+and `npm run build`.
 
-## Pull requests
+| Area | Command | Also needs |
+| --- | --- | --- |
+| Install and CLI on your OS | `node test/compat.cjs` | npm registry access |
+| HTTP service | `npm --prefix service ci`, then `node --test service/test.cjs` | Linux recommended; see [Windows](#windows) |
+| JavaScript client | `node service/clients/smoke.mjs` | |
+| Python client | `python3 service/clients/smoke.py` | Python 3.9+ |
+| Go and PHP clients | `bash service/clients/smoke-go-php.sh` | Bash, Go 1.21+, PHP 8.1+ with `curl` |
+| Dart client | `bash service/clients/smoke-dart.sh` | Bash, Dart (CI uses 3.11.4) |
+| Service container | `node service/test-container.cjs` | Docker |
+| Framework examples | `node examples/frameworks/smoke.mjs` | npm registry access; not native Windows |
+| Browser experiment | See [below](#portable-experiment) | Node 24+, Chrome |
 
-- Keep each PR focused on a single fix or improvement.
-- Update [`README.md`](README.md) when changing public options, defaults, return fields, CLI flags, or error codes.
-- Run `npm test`, `npm run test:pack`, and `git diff --check` locally before opening a PR.
+The service runs the root `dist/` build. Rebuild after changing `src/`, or you
+will test old code. The [service](service/README.md),
+[clients](service/clients/README.md), [CLI wrappers](examples/README.md) and
+[framework examples](examples/frameworks/README.md) have their own guides.
 
-## Privacy and safety
+### Portable experiment
 
-Never commit or attach private images, credentials, or `.env` files in issues, tests, or benchmarks, and redact stack traces before sharing them publicly. Use synthetic fixtures instead.
+[`portable/`](portable/README.md) is a browser proof of concept. It accepts
+baseline JPEG only and does not use Sharp or the published package. Keep its
+dependencies out of the root manifest, and do not describe it as browser
+support for the package.
 
-Preserve input and resource validation (`maxInputBytes`, `maxInputPixels`, `maxVariants`, `maxEvaluations`) and never pass untrusted upload values directly as resource limit overrides. Because `sharp` decodes untrusted image formats through native libraries, keep it up to date and report security concerns privately rather than posting exploit payloads in public issues.
+```sh
+cd portable
+npm ci
+npm run build
+CHROME_PATH=/usr/bin/google-chrome npm test
+```
+
+Set `CHROME_PATH` to your Chrome executable. `/usr/bin/google-chrome` is the
+default. In PowerShell, set it first:
+`$env:CHROME_PATH = 'C:\Program Files\Google\Chrome\Application\chrome.exe'`.
+
+### Windows
+
+The package supports Windows, and CI runs `test/compat.cjs` there. Some
+development checks assume POSIX and fail on native Windows without any change
+from you:
+
+| Check | Why it fails |
+| --- | --- |
+| `npm run test:pack` | Expects npm's `.bin` entry to be a symlink. npm creates command shims on Windows. |
+| `node examples/frameworks/smoke.mjs` | Starts `npm.cmd` directly, which current Node versions reject with `EINVAL`. |
+| `node --test service/test.cjs` | Three tests fail: child timeout, `SIGTERM` shutdown and slow reader. |
+
+Run the remaining checks locally, list these as not run or failing in your PR,
+and let the Linux CI jobs cover them.
+
+## Making a change
+
+### Scope
+
+- Check open pull requests for overlapping work, and ask first if the scope is
+  unclear.
+- Keep each PR to one fix or improvement.
+- Discuss these with the maintainer before writing code: changes to public API
+  defaults, resource limits, runtime dependencies, or the Node and Sharp version
+  floors.
+- Leave version bumps, publishing and deployment to the maintainer.
+- Check the licence of any code or asset you copy, and credit it.
+- Understand and be able to explain everything you submit, including any
+  AI-assisted work.
+
+### Tests and fixtures
+
+Add a regression test for each bug fix or behavior change, using `node:test` and
+`node:assert/strict`. Library tests belong in
+[`test/index.test.ts`](test/index.test.ts) or
+[`test/advanced.test.ts`](test/advanced.test.ts). `npm test` lists its files
+explicitly, so a new test file does not run until you add it to the script in
+[`package.json`](package.json).
+
+Cover boundary values and assert the exact `OptimizerError.code` for failures.
+Generate images in memory with [`test/fixtures.ts`](test/fixtures.ts) or
+`sharp({ create: ... })` rather than committing binary files.
+
+### Behavior to preserve
+
+- Expected failures throw `OptimizerError` with a documented code. Reject invalid
+  input, options and budgets before decoding where possible.
+- CLI exit `0` writes one line of JSON to stdout, including best-effort misses.
+  Exits `1` (runtime) and `2` (usage) write one line of JSON to stderr and
+  nothing to stdout. JSON output carries `schemaVersion: 1`.
+- The CLI never overwrites a file. It publishes with an exclusive hard link and
+  must not fall back to `rename`.
+- Input byte, pixel, variant and evaluation limits stay enforced. Never take
+  limit overrides from untrusted uploads.
+
+The [README](README.md#cli-image-optimizer-ssim) has the full contract. Update it
+when you change an option, default, result field, CLI flag or error code.
+
+### Benchmarks
+
+Benchmarks are only needed for performance claims.
+
+- `npm run benchmark` compares three small synthetic images.
+- `npm run benchmark -- --smoke` is a quick run with one sample per case.
+- `npm run benchmark -- --expanded` takes 20 samples per case.
+- `npm run benchmark -- flat` and `npm run benchmark -- texture` measure one
+  2048×2048 image each. Run them separately.
+
+Report before and after results from the same idle machine, with your CPU, OS,
+Node and `sharp.versions`. Results on synthetic images do not predict other
+workloads. [`VERIFICATION.md`](VERIFICATION.md) describes the method and past
+results.
+
+## Pull request checklist
+
+Before opening the PR, commit your work and repeat the checks in a new clone.
+This catches files you forgot to commit:
+
+```sh
+git clone --branch my-focused-change . ../image-optimizer-check
+cd ../image-optimizer-check
+npm ci
+npm run build
+npm test
+node --test test/advanced-cli.test.cjs
+npm run test:pack
+```
+
+In your working checkout, `git diff --check origin/main...HEAD` must print
+nothing. Run `git fetch origin` first if `origin/main` is out of date.
+
+Copy this into the PR description:
+
+```markdown
+## What changed and why
+
+## Verification
+Commit, OS and architecture, Node version, Sharp version:
+
+- [ ] `npm ci` and `npm run build`
+- [ ] `npm test`
+- [ ] `node --test test/advanced-cli.test.cjs`
+- [ ] `npm run test:pack` (or `node test/compat.cjs` on Windows)
+- [ ] `git diff --check origin/main...HEAD`
+- [ ] Checks for other areas I changed:
+
+## Not tested, and known limitations
+
+## New dependencies or copied code, with licences
+```
+
+List each command you ran and its result. Leave a box unchecked if you did not
+run it, and say why. The maintainer reviews and merges.
+
+## Reporting bugs
+
+Include:
+
+- Package version or commit, Node version, OS and architecture.
+- `sharp.versions` and `sharp.concurrency()`.
+- A minimal example with a synthetic image, and the exact options or CLI flags.
+- Expected and actual behavior, with `error.code` and `error.message`.
+
+Remove local paths and private details from stack traces.
+
+## Privacy and security
+
+Never commit or attach private images, credentials or `.env` files. Report
+security concerns privately to the maintainer, and do not post exploit files in
+public issues.
