@@ -1,0 +1,12 @@
+{
+  "name": "image-optimizer-ssim",
+  "files": [
+    "LICENSE",
+    "README.md",
+    "dist/cli.d.ts",
+    "dist/cli.js",
+    "dist/index.d.ts",
+    "dist/index.js",
+    "package.json"
+  ]
+}
