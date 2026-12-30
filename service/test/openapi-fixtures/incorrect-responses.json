@@ -1,0 +1,22 @@
+[
+  { "name": "missing required field", "target": "optimize", "remove": ["sizeTargetMet"], "expect": "$.sizeTargetMet: missing required field" },
+  { "name": "number sent as a string", "target": "optimize", "set": { "ssim": "0.99" }, "expect": "$.ssim: expected number" },
+  { "name": "fraction in an integer field", "target": "optimize", "set": { "evaluations": 1.5 }, "expect": "$.evaluations: expected integer" },
+  { "name": "null instead of a boolean", "target": "optimize", "set": { "thresholdMet": null }, "expect": "$.thresholdMet: expected boolean" },
+  { "name": "format outside the enum", "target": "optimize", "set": { "format": "gif" }, "expect": "$.format: not in enum" },
+  { "name": "undocumented field", "target": "optimize", "set": { "debugPath": "x" }, "expect": "$.debugPath: undocumented field" },
+  { "name": "undocumented status", "target": "optimize", "status": 202, "expect": "undocumented status 202" },
+  { "name": "undocumented content type", "target": "optimize", "contentType": "text/html; charset=utf-8", "expect": "undocumented content type text/html" },
+  { "name": "variant without requestedWidth", "target": "variants", "remove": ["requestedWidth"], "expect": "$.variants[0].requestedWidth: missing required field" },
+  { "name": "variant with a wrong inherited type", "target": "variants", "set": { "width": "16" }, "expect": "$.variants[0].width: expected integer" },
+  { "name": "error sent as a string", "target": "error", "set": { "error": "bad request" }, "expect": "$.error: expected object" },
+  { "name": "error without a code", "target": "error", "set": { "error": { "message": "bad request" } }, "expect": "$.error.code: expected a non-empty string" },
+  { "name": "empty error object", "target": "error", "set": { "error": {} }, "expect": "$.error.message: expected a string" },
+  { "name": "size does not match the payload", "target": "optimize", "set": { "optimizedSize": 1 }, "expect": "optimizedSize" },
+  { "name": "saved bytes do not add up", "target": "optimize", "set": { "bytesSaved": 0 }, "expect": "bytesSaved" },
+  { "name": "width differs from the encoded image", "target": "optimize", "set": { "width": 15 }, "expect": "width" },
+  { "name": "format differs from the encoded image", "target": "optimize", "set": { "format": "png" }, "expect": "encoded format" },
+  { "name": "threshold flag contradicts the score", "target": "optimize", "set": { "thresholdMet": false }, "expect": "thresholdMet" },
+  { "name": "payload is not Base64", "target": "optimize", "set": { "dataBase64": "not base64!" }, "expect": "dataBase64: not canonical Base64" },
+  { "name": "payload is not an image", "target": "optimize", "set": { "dataBase64": "AAAA" }, "expect": "dataBase64: cannot decode image" }
+]

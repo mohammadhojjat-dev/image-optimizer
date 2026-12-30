@@ -1,0 +1,31 @@
+{
+  "request": {
+    "imageBase64": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAMCAIAAADkharWAAAACXBIWXMAAAPoAAAD6AG1e1JrAAABWklEQVQokQXBIQHAIBBA0YuAIMAkcgEQi3D6KwQBJpELgFiEizBBACSSAIhFWIS9JyI4YRN24RBUSMIpXMItmPAIXZjCK3yCiMd5Ns/uOTzqSZ7Tc3luj3keT/dMz+v5PCIBF9gCe+AIaCAFzsAVuAMWeAI9MANv4AuIRFxki+yRI6KRFDkjV+SOWOSJ9MiMvJEvIqI4ZVN25VBUScqpXMqtmPIoXZnKq3yKSMZltsyeOTKaSZkzc2XujGWeTM/MzJv5MiIFV9gKe+EoaCEVzsJVuAtWeAq9MAtv4SuIVFxlq+yVo6KVVDkrV+WuWOWp9MqsvJWvImI4YzN24zDUSMZpXMZtmPEY3ZjGa3yGSMM1tsbeOBraSI2zcTXuhjWeRm/Mxtv4GiIDN9gG++AY6CANzsE1uAc2eAZ9MAfv4BuILNxiW+yLY6GLtDgX1+Je2OJZ9MVcvItv8QOS/vAB1EoPgwAAAABJRU5ErkJggg==",
+    "options": {
+      "format": "webp"
+    }
+  },
+  "response": {
+    "format": "webp",
+    "width": 16,
+    "height": 12,
+    "quality": 70,
+    "lossless": false,
+    "originalSize": 424,
+    "optimizedSize": 86,
+    "bytesSaved": 338,
+    "compressionPercentage": 79.71698113207547,
+    "compressionRatio": 0.2028301886792453,
+    "inputFormat": "png",
+    "ssim": 0.9989769145467156,
+    "actualSsim": 0.9989769145467156,
+    "measurementWidth": 16,
+    "measurementHeight": 12,
+    "targetSsim": 0.98,
+    "thresholdMet": true,
+    "sizeTargetMet": true,
+    "dataBase64": "UklGRk4AAABXRUJQVlA4IEIAAACwAQCdASoQAAwAAkA4JbACdAEOtXEwAP78A8vjK8TbxABWkXByNgMjuFyr+QMvu72+lBs1f8+t4X/+drCf0s0AAAA=",
+    "durationMs": 12.5,
+    "evaluations": 5
+  }
+}
