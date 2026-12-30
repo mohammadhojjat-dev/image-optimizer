@@ -1,0 +1,23 @@
+{
+  "name": "image-optimizer-bundled-node-consumer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Server-side esbuild consumer of image-optimizer-ssim with Sharp kept external.",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "typecheck": "tsc",
+    "build": "node build.mjs",
+    "start": "node dist/server.cjs",
+    "smoke": "node smoke.mjs"
+  },
+  "dependencies": {
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "esbuild": "0.28.2",
+    "typescript": "~5.7"
+  }
+}
